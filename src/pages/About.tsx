@@ -1,0 +1,175 @@
+import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { Users, Award, Globe, Target, Eye, Heart, ArrowRight, CheckCircle } from "lucide-react";
+
+const stats = [
+  { value: "50,000+", label: "Students Enrolled" },
+  { value: "100+", label: "Programs Offered" },
+  { value: "500+", label: "Expert Faculty" },
+  { value: "95%", label: "Placement Rate" },
+];
+
+const values = [
+  { icon: Target, title: "Excellence", desc: "Committed to delivering world-class education" },
+  { icon: Eye, title: "Innovation", desc: "Embracing technology for better learning" },
+  { icon: Heart, title: "Student-Centric", desc: "Putting students at the heart of everything" },
+  { icon: Globe, title: "Global Reach", desc: "Education accessible to everyone, everywhere" },
+];
+
+const About = () => {
+  return (
+    <Layout>
+      {/* Hero */}
+      <section className="hero-gradient text-primary-foreground py-20">
+        <div className="container">
+          <div className="max-w-3xl">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">About EduVerse</h1>
+            <p className="text-xl opacity-90">
+              Transforming lives through quality online education since 2010. 
+              We're India's leading online university, committed to making world-class education accessible to all.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="py-16 bg-card">
+        <div className="container">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat, i) => (
+              <div key={i} className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{stat.value}</div>
+                <div className="text-muted-foreground">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Story */}
+      <section className="py-20 bg-background">
+        <div className="container">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <span className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+                Our Story
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+                Pioneering Online Education in India
+              </h2>
+              <div className="space-y-4 text-muted-foreground">
+                <p>
+                  Founded in 2010, EduVerse began with a simple mission: to make quality education accessible 
+                  to every aspiring student regardless of their location or circumstances.
+                </p>
+                <p>
+                  Over the years, we've grown from a small initiative to India's most trusted online university, 
+                  serving 50,000+ students across 100+ programs. Our journey has been marked by continuous 
+                  innovation, academic excellence, and unwavering commitment to student success.
+                </p>
+                <p>
+                  Today, we stand as a UGC-entitled, NAAC A++ accredited institution, recognized globally 
+                  for our quality education and industry partnerships.
+                </p>
+              </div>
+              <Link to="/programs" className="inline-block mt-6">
+                <Button size="lg">
+                  Explore Programs <ArrowRight className="h-5 w-5" />
+                </Button>
+              </Link>
+            </div>
+            <div className="bg-muted rounded-2xl p-8">
+              <h3 className="text-xl font-semibold text-foreground mb-6">Milestones</h3>
+              <div className="space-y-4">
+                {[
+                  { year: "2010", event: "EduVerse founded with 5 programs" },
+                  { year: "2015", event: "UGC entitled status received" },
+                  { year: "2018", event: "NAAC A++ accreditation achieved" },
+                  { year: "2020", event: "Crossed 25,000 students" },
+                  { year: "2023", event: "Global recognition with THE rankings" },
+                  { year: "2024", event: "50,000+ students enrolled" },
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4">
+                    <div className="font-bold text-primary">{item.year}</div>
+                    <div className="text-muted-foreground">{item.event}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Vision & Mission */}
+      <section className="py-20 bg-muted/50">
+        <div className="container">
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-card rounded-2xl p-8 card-shadow">
+              <div className="h-14 w-14 hero-gradient rounded-xl flex items-center justify-center mb-6">
+                <Eye className="h-7 w-7 text-primary-foreground" />
+              </div>
+              <h3 className="text-2xl font-bold text-foreground mb-4">Our Vision</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                To be the world's most accessible and trusted online university, empowering 
+                millions of learners to achieve their dreams through quality education and 
+                innovative learning experiences.
+              </p>
+            </div>
+            <div className="bg-card rounded-2xl p-8 card-shadow">
+              <div className="h-14 w-14 hero-gradient rounded-xl flex items-center justify-center mb-6">
+                <Target className="h-7 w-7 text-primary-foreground" />
+              </div>
+              <h3 className="text-2xl font-bold text-foreground mb-4">Our Mission</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                To provide flexible, affordable, and industry-relevant education that 
+                prepares students for successful careers while fostering innovation, 
+                critical thinking, and lifelong learning.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="py-20 bg-background">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Our Core Values</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              The principles that guide everything we do
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {values.map((value, i) => (
+              <div key={i} className="bg-card rounded-2xl p-6 text-center card-shadow hover:card-shadow-hover transition-all">
+                <div className="h-14 w-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <value.icon className="h-7 w-7 text-primary" />
+                </div>
+                <h3 className="font-semibold text-lg text-foreground mb-2">{value.title}</h3>
+                <p className="text-sm text-muted-foreground">{value.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 hero-gradient text-primary-foreground">
+        <div className="container text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Join EduVerse?</h2>
+          <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+            Take the first step towards your dream career. Apply now for our January 2026 batch.
+          </p>
+          <Link to="/apply">
+            <Button variant="white" size="xl">
+              Apply Now <ArrowRight className="h-5 w-5" />
+            </Button>
+          </Link>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default About;

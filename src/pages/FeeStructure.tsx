@@ -1,0 +1,136 @@
+import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { ArrowRight, CheckCircle, CreditCard, Percent, Shield } from "lucide-react";
+
+const fees = [
+  { program: "MBA", duration: "2 Years", total: "₹1,20,000", perSem: "₹30,000", emi: "₹5,000/month" },
+  { program: "MCA", duration: "2 Years", total: "₹1,00,000", perSem: "₹25,000", emi: "₹4,167/month" },
+  { program: "M.Com", duration: "2 Years", total: "₹80,000", perSem: "₹20,000", emi: "₹3,333/month" },
+  { program: "MA", duration: "2 Years", total: "₹70,000", perSem: "₹17,500", emi: "₹2,917/month" },
+  { program: "BBA", duration: "3 Years", total: "₹90,000", perSem: "₹15,000", emi: "₹2,500/month" },
+  { program: "BCA", duration: "3 Years", total: "₹85,000", perSem: "₹14,167", emi: "₹2,361/month" },
+  { program: "B.Com", duration: "3 Years", total: "₹60,000", perSem: "₹10,000", emi: "₹1,667/month" },
+  { program: "BA", duration: "3 Years", total: "₹50,000", perSem: "₹8,333", emi: "₹1,389/month" },
+];
+
+const paymentOptions = [
+  { icon: CreditCard, title: "One-Time Payment", desc: "Pay full fee and get 5% discount", highlight: "5% OFF" },
+  { icon: Shield, title: "Semester-Wise", desc: "Pay at the start of each semester", highlight: "Flexible" },
+  { icon: Percent, title: "Easy EMI", desc: "0% interest EMI up to 24 months", highlight: "0% Interest" },
+];
+
+const FeeStructure = () => {
+  return (
+    <Layout>
+      {/* Hero */}
+      <section className="hero-gradient text-primary-foreground py-16">
+        <div className="container">
+          <div className="max-w-3xl">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">Fee Structure</h1>
+            <p className="text-xl opacity-90">
+              Affordable education with flexible payment options. No hidden charges.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Payment Options */}
+      <section className="py-12 bg-card">
+        <div className="container">
+          <div className="grid md:grid-cols-3 gap-6">
+            {paymentOptions.map((option, i) => (
+              <div key={i} className="bg-background rounded-xl p-6 card-shadow text-center">
+                <div className="h-12 w-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <option.icon className="h-6 w-6 text-primary" />
+                </div>
+                <span className="inline-block px-3 py-1 bg-accent/10 text-accent text-xs font-semibold rounded-full mb-2">
+                  {option.highlight}
+                </span>
+                <h3 className="font-semibold text-foreground">{option.title}</h3>
+                <p className="text-sm text-muted-foreground">{option.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Fee Table */}
+      <section className="py-16 bg-background">
+        <div className="container">
+          <h2 className="text-2xl font-bold text-foreground mb-8">Program-wise Fee Details</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full bg-card rounded-xl overflow-hidden card-shadow">
+              <thead className="hero-gradient text-primary-foreground">
+                <tr>
+                  <th className="px-6 py-4 text-left">Program</th>
+                  <th className="px-6 py-4 text-left">Duration</th>
+                  <th className="px-6 py-4 text-left">Total Fee</th>
+                  <th className="px-6 py-4 text-left">Per Semester</th>
+                  <th className="px-6 py-4 text-left">EMI Option</th>
+                  <th className="px-6 py-4 text-left">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {fees.map((fee, i) => (
+                  <tr key={i} className="border-b border-border last:border-0 hover:bg-muted/50 transition-colors">
+                    <td className="px-6 py-4 font-semibold text-foreground">{fee.program}</td>
+                    <td className="px-6 py-4 text-muted-foreground">{fee.duration}</td>
+                    <td className="px-6 py-4 text-primary font-semibold">{fee.total}</td>
+                    <td className="px-6 py-4 text-muted-foreground">{fee.perSem}</td>
+                    <td className="px-6 py-4 text-accent font-medium">{fee.emi}</td>
+                    <td className="px-6 py-4">
+                      <Link to="/apply">
+                        <Button size="sm">Apply</Button>
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Inclusions */}
+      <section className="py-16 bg-muted/50">
+        <div className="container">
+          <h2 className="text-2xl font-bold text-foreground mb-8">What's Included in the Fee?</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              "All course materials & e-books",
+              "Live online classes access",
+              "Recorded lecture videos",
+              "Assignment & project support",
+              "Exam fees (all attempts)",
+              "Digital library access",
+              "Career counseling sessions",
+              "Placement assistance",
+              "Industry certification courses",
+            ].map((item, i) => (
+              <div key={i} className="flex items-center gap-3 bg-card p-4 rounded-lg">
+                <CheckCircle className="h-5 w-5 text-accent shrink-0" />
+                <span className="text-foreground">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 hero-gradient text-primary-foreground">
+        <div className="container text-center">
+          <h2 className="text-3xl font-bold mb-4">Ready to Invest in Your Future?</h2>
+          <p className="text-lg opacity-90 mb-8">Apply now and avail 20% early bird scholarship</p>
+          <Link to="/apply">
+            <Button variant="white" size="xl">
+              Apply Now <ArrowRight className="h-5 w-5" />
+            </Button>
+          </Link>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default FeeStructure;
