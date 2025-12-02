@@ -1,0 +1,37 @@
+import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { Phone, Mail, MessageCircle, Clock, FileQuestion, BookOpen } from "lucide-react";
+
+const supportOptions = [
+  { icon: Phone, title: "Phone Support", desc: "1800-123-456 (Toll Free)", subtitle: "Mon-Sat, 9AM-8PM" },
+  { icon: Mail, title: "Email Support", desc: "support@eduverse.edu", subtitle: "Response within 24 hours" },
+  { icon: MessageCircle, title: "Live Chat", desc: "Chat with our team", subtitle: "Available 24/7" },
+];
+
+const StudentSupport = () => (
+  <Layout>
+    <section className="hero-gradient text-primary-foreground py-20">
+      <div className="container"><h1 className="text-4xl md:text-5xl font-bold mb-6">Student Support</h1><p className="text-xl opacity-90">We're here to help you succeed. Reach out anytime.</p></div>
+    </section>
+    <section className="py-16 bg-background">
+      <div className="container">
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
+          {supportOptions.map((s, i) => (
+            <div key={i} className="bg-card rounded-2xl p-6 text-center card-shadow">
+              <s.icon className="h-10 w-10 text-primary mx-auto mb-4" />
+              <h3 className="font-bold text-foreground mb-1">{s.title}</h3>
+              <p className="text-primary font-medium">{s.desc}</p>
+              <p className="text-muted-foreground text-sm">{s.subtitle}</p>
+            </div>
+          ))}
+        </div>
+        <div className="text-center">
+          <Link to="/faqs"><Button size="lg">View FAQs</Button></Link>
+        </div>
+      </div>
+    </section>
+  </Layout>
+);
+
+export default StudentSupport;
