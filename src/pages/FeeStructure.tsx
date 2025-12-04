@@ -4,14 +4,11 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, CreditCard, Percent, Shield } from "lucide-react";
 
 const fees = [
-  { program: "MBA", duration: "2 Years", total: "₹1,20,000", perSem: "₹30,000", emi: "₹5,000/month" },
-  { program: "MCA", duration: "2 Years", total: "₹1,00,000", perSem: "₹25,000", emi: "₹4,167/month" },
-  { program: "M.Com", duration: "2 Years", total: "₹80,000", perSem: "₹20,000", emi: "₹3,333/month" },
-  { program: "MA", duration: "2 Years", total: "₹70,000", perSem: "₹17,500", emi: "₹2,917/month" },
-  { program: "BBA", duration: "3 Years", total: "₹90,000", perSem: "₹15,000", emi: "₹2,500/month" },
-  { program: "BCA", duration: "3 Years", total: "₹85,000", perSem: "₹14,167", emi: "₹2,361/month" },
-  { program: "B.Com", duration: "3 Years", total: "₹60,000", perSem: "₹10,000", emi: "₹1,667/month" },
-  { program: "BA", duration: "3 Years", total: "₹50,000", perSem: "₹8,333", emi: "₹1,389/month" },
+  { program: "Diploma in Hotel Management", duration: "12 Months", total: "Contact Us", perSem: "-", emi: "-" },
+  { program: "Advance Diploma in Hotel Management", duration: "18 Months", total: "Contact Us", perSem: "-", emi: "-" },
+  { program: "P.G. Diploma in Hotel Management", duration: "12 Months", total: "Contact Us", perSem: "-", emi: "-" },
+  { program: "Diploma in Food Production", duration: "12 Months", total: "Contact Us", perSem: "-", emi: "-" },
+  { program: "Diploma in Bartending", duration: "12 Months", total: "Contact Us", perSem: "-", emi: "-" },
 ];
 
 const paymentOptions = [

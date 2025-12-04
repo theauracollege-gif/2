@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Calendar, User, ArrowRight } from "lucide-react";
 
 const posts = [
-  { title: "Top 10 Career Paths After MBA", date: "Dec 1, 2025", author: "Dr. Rajesh", category: "Career" },
+  { title: "Top 10 Career Paths in Hotel Management", date: "Dec 1, 2025", author: "Dr. Rajesh", category: "Career" },
   { title: "Why Online Education is the Future", date: "Nov 28, 2025", author: "Prof. Sharma", category: "Education" },
   { title: "How to Balance Work and Studies", date: "Nov 25, 2025", author: "Priya Patel", category: "Tips" },
   { title: "AI in Education: What to Expect", date: "Nov 20, 2025", author: "Dr. Kumar", category: "Technology" },

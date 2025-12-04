@@ -11,11 +11,11 @@ const quickLinks = [
 ];
 
 const programs = [
-  { name: "MBA Online", path: "/programs/mba" },
-  { name: "MCA Online", path: "/programs/mca" },
-  { name: "BBA Online", path: "/programs/bba" },
-  { name: "BCA Online", path: "/programs/bca" },
-  { name: "B.Com Online", path: "/programs/bcom" },
+  { name: "Diploma in Hotel Management", path: "/programs/dhm" },
+  { name: "Advance Diploma in Hotel Management", path: "/programs/adhm" },
+  { name: "P.G. Diploma in Hotel Management", path: "/programs/pgdhm" },
+  { name: "Diploma in Food Production", path: "/programs/dfp" },
+  { name: "Diploma in Bartending", path: "/programs/db" },
   { name: "All Programs", path: "/programs" },
 ];
 
@@ -45,12 +45,16 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-6">
             <Link to="/" className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-full hero-gradient flex items-center justify-center">
-                <GraduationCap className="h-7 w-7 text-primary-foreground" />
+              <div className="h-16 w-16 rounded-full bg-secondary-foreground/5 flex items-center justify-center overflow-hidden">
+                <img
+                  src="/aura-logo.png"
+                  alt="Aura College logo"
+                  className="h-14 w-14 max-h-full max-w-full object-contain"
+                />
               </div>
               <div className="flex flex-col">
-                <span className="text-2xl font-bold text-primary">EduVerse</span>
-                <span className="text-xs text-secondary-foreground/70">Online Education</span>
+                <span className="text-2xl font-bold text-primary">Aura College</span>
+                <span className="text-xs text-secondary-foreground/70">College of Hotel Management</span>
               </div>
             </Link>
             <p className="text-secondary-foreground/80 text-sm leading-relaxed">
@@ -112,20 +116,27 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <span className="text-secondary-foreground/80 text-sm">
-                  123 Education Street, Knowledge City, IN 110001
+                  HNO:6-5-93, Machili Bazar, Near Bustand,
+                  Hanumakonda City, Opp. Birthright by Rainbow Hospital,
+                  Postal Code: 506011
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-primary shrink-0" />
-                <a href="tel:+1800123456" className="text-secondary-foreground/80 hover:text-primary text-sm">
-                  1800-123-456 (Toll Free)
-                </a>
+                <div className="flex flex-col text-secondary-foreground/80 text-sm">
+                  <a href="tel:+917981844032" className="hover:text-primary">
+                    +91 79818 44032 (College Director - Anuganti Mahesh Goud)
+                  </a>
+                  <a href="tel:+917702787674" className="hover:text-primary">
+                    +91 77027 87674 (Principal - Santosh Chinthala)
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-primary shrink-0" />
-                <a href="mailto:info@eduverse.edu" className="text-secondary-foreground/80 hover:text-primary text-sm">
-                  info@eduverse.edu
-                </a>
+                <span className="text-secondary-foreground/80 text-sm">
+                  Email: N/A
+                </span>
               </li>
             </ul>
           </div>
@@ -136,7 +147,7 @@ export function Footer() {
       <div className="border-t border-secondary-foreground/10">
         <div className="container py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-secondary-foreground/60 text-sm text-center md:text-left">
-            © 2024 EduVerse Online Education. All rights reserved.
+            © 2024 Aura College of Hotel Management. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-sm">
             <Link to="/privacy-policy" className="text-secondary-foreground/60 hover:text-primary">

@@ -11,7 +11,7 @@ const stats = [
 const faculty = [
   { name: "Dr. Rajesh Kumar", role: "Dean - School of Business", qualification: "Ph.D. IIM Ahmedabad", specialization: "Strategic Management" },
   { name: "Dr. Priya Sharma", role: "Head - Computer Science", qualification: "Ph.D. IIT Delhi", specialization: "Artificial Intelligence" },
-  { name: "Prof. Amit Verma", role: "Professor - Finance", qualification: "CFA, MBA - Wharton", specialization: "Corporate Finance" },
+  { name: "Prof. Amit Verma", role: "Professor - Finance", qualification: "CFA, M.Com - Delhi University", specialization: "Corporate Finance" },
   { name: "Dr. Sunita Patel", role: "Professor - Marketing", qualification: "Ph.D. ISB Hyderabad", specialization: "Digital Marketing" },
   { name: "Prof. Vikram Singh", role: "Head - Commerce", qualification: "Ph.D., CA", specialization: "Accounting & Taxation" },
   { name: "Dr. Meera Reddy", role: "Professor - HR", qualification: "Ph.D. XLRI", specialization: "Organizational Behavior" },

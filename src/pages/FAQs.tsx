@@ -19,7 +19,7 @@ const faqs = [
     questions: [
       { q: "Are the degrees UGC recognized?", a: "Yes, all our degrees are UGC entitled and equivalent to regular campus degrees. They are recognized by all government and private organizations." },
       { q: "How are online classes conducted?", a: "Classes are conducted through our LMS platform with live sessions on weekends and recorded lectures available 24/7. You can access all materials from any device." },
-      { q: "What is the duration of programs?", a: "Undergraduate programs (BBA, BCA, B.Com, BA) are 3 years. Postgraduate programs (MBA, MCA, M.Com, MA) are 2 years." },
+      { q: "What is the duration of programs?", a: "Our Hotel Management diploma programs range from 12 to 18 months. Diploma in Hotel Management, P.G. Diploma in Hotel Management, Diploma in Food Production, and Diploma in Bartending are 12 months. Advance Diploma in Hotel Management is 18 months." },
       { q: "Can I change my specialization later?", a: "Yes, you can change your specialization until the end of the second semester by submitting a request to the academic office." },
     ],
   },

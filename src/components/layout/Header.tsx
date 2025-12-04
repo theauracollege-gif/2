@@ -1,163 +1,185 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, ChevronDown, GraduationCap } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const programs = [
-  { name: "MBA", path: "/programs/mba", desc: "Master of Business Administration" },
-  { name: "MCA", path: "/programs/mca", desc: "Master of Computer Applications" },
-  { name: "M.Com", path: "/programs/mcom", desc: "Master of Commerce" },
-  { name: "MA", path: "/programs/ma", desc: "Master of Arts" },
-  { name: "BBA", path: "/programs/bba", desc: "Bachelor of Business Administration" },
-  { name: "BCA", path: "/programs/bca", desc: "Bachelor of Computer Applications" },
-  { name: "B.Com", path: "/programs/bcom", desc: "Bachelor of Commerce" },
-  { name: "BA", path: "/programs/ba", desc: "Bachelor of Arts" },
+  { name: "Diploma in Hotel Management", path: "/programs/dhm", desc: "12 Months - 10th Pass" },
+  { name: "Advance Diploma in Hotel Management", path: "/programs/adhm", desc: "18 Months - 12th Pass" },
+  { name: "P.G. Diploma in Hotel Management", path: "/programs/pgdhm", desc: "12 Months - Any Degree" },
+  { name: "Diploma in Food Production", path: "/programs/dfp", desc: "12 Months - 10th Pass" },
+  { name: "Diploma in Bartending", path: "/programs/db", desc: "12 Months - 10th Pass" },
 ];
 
 const navLinks = [
   { name: "Home", path: "/" },
-  { name: "About Us", path: "/about" },
+  { name: "About", path: "/about" },
   { name: "Programs", path: "/programs", hasDropdown: true },
   { name: "Admissions", path: "/admissions" },
-  { name: "Placements", path: "/placements" },
   { name: "Contact", path: "/contact" },
 ];
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [showPrograms, setShowPrograms] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 w-full">
-      {/* Top Bar */}
-      <div className="hero-gradient text-primary-foreground py-2 px-4">
-        <div className="container flex items-center justify-between text-sm">
-          <div className="flex items-center gap-6">
-            <Link to="/distance-education" className="hover:underline hidden md:block">Distance Education</Link>
-            <Link to="/recognitions" className="hover:underline hidden md:block">Recognitions</Link>
-            <Link to="/alumni" className="hover:underline hidden md:block">Alumni Advantage</Link>
-          </div>
-          <div className="flex items-center gap-4">
-            <a href="tel:+1800123456" className="flex items-center gap-2 hover:underline">
-              <Phone className="h-4 w-4" />
-              <span className="hidden sm:inline">1800-123-456</span>
-            </a>
-            <Link to="/careers" className="hover:underline hidden md:block">Careers</Link>
-          </div>
-        </div>
-      </div>
+    <header className="fixed top-0 left-0 right-0 z-50">
+      <nav
+        className={cn(
+          "transition-all duration-300 bg-blue-600",
+          scrolled && "shadow-md"
+        )}
+      >
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-between h-14">
+            {/* Logo */}
+            <Link
+              to="/"
+              className="flex items-center text-white hover:opacity-80 transition-opacity"
+            >
+              <img
+                src="/aura-logo.png"
+                alt="Aura College logo"
+                className="h-14 w-auto object-contain transform scale-150 origin-left"
+              />
+            </Link>
 
-      {/* Main Navigation */}
-      <nav className="bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
-        <div className="container flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
-            <div className="h-10 w-10 md:h-12 md:w-12 rounded-full hero-gradient flex items-center justify-center">
-              <GraduationCap className="h-6 w-6 md:h-7 md:w-7 text-primary-foreground" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl md:text-2xl font-bold text-primary">EduVerse</span>
-              <span className="text-xs text-muted-foreground hidden sm:block">Online Education</span>
-            </div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <div
-                key={link.name}
-                className="relative"
-                onMouseEnter={() => link.hasDropdown && setShowPrograms(true)}
-                onMouseLeave={() => link.hasDropdown && setShowPrograms(false)}
-              >
-                <Link
-                  to={link.path}
-                  className={cn(
-                    "px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-1",
-                    location.pathname === link.path
-                      ? "text-primary bg-primary/10"
-                      : "text-foreground hover:text-primary hover:bg-muted"
-                  )}
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center gap-8">
+              {navLinks.map((link) => (
+                <div
+                  key={link.name}
+                  className="relative"
+                  onMouseEnter={() => link.hasDropdown && setShowPrograms(true)}
+                  onMouseLeave={() => link.hasDropdown && setShowPrograms(false)}
                 >
-                  {link.name}
-                  {link.hasDropdown && <ChevronDown className="h-4 w-4" />}
-                </Link>
+                  <Link
+                    to={link.path}
+                    className={cn(
+                      "text-sm font-normal transition-colors relative text-white",
+                      location.pathname === link.path
+                        ? "text-white"
+                        : "text-white/80 hover:text-white"
+                    )}
+                  >
+                    {link.name}
+                    {location.pathname === link.path && (
+                      <span className="absolute -bottom-1 left-0 right-0 h-[1px] bg-white" />
+                    )}
+                    {link.hasDropdown && (
+                      <ChevronDown className="inline-block ml-1 h-3 w-3" />
+                    )}
+                  </Link>
 
-                {/* Programs Dropdown */}
-                {link.hasDropdown && showPrograms && (
-                  <div className="absolute top-full left-0 mt-1 w-72 bg-card rounded-xl shadow-xl border border-border p-2 animate-fade-in-down">
-                    <div className="grid gap-1">
-                      {programs.map((program) => (
+                  {/* Programs Dropdown */}
+                  {link.hasDropdown && showPrograms && (
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 bg-white/95 backdrop-blur-xl rounded-lg shadow-lg border border-black/5 p-2 animate-fade-in-down">
+                      <div className="space-y-1">
+                        {programs.map((program) => (
+                          <Link
+                            key={program.path}
+                            to={program.path}
+                            className="block px-4 py-3 rounded hover:bg-black/5 transition-colors"
+                            onClick={() => setShowPrograms(false)}
+                          >
+                            <span className="text-sm font-medium text-foreground block">
+                              {program.name}
+                            </span>
+                            <span className="text-xs text-foreground/60 mt-0.5 block">
+                              {program.desc}
+                            </span>
+                          </Link>
+                        ))}
                         <Link
-                          key={program.path}
-                          to={program.path}
-                          className="flex flex-col px-4 py-3 rounded-lg hover:bg-muted transition-colors"
+                          to="/programs"
+                          className="block px-4 py-2 mt-2 text-center text-sm text-foreground/70 hover:text-foreground hover:bg-black/5 rounded transition-colors"
+                          onClick={() => setShowPrograms(false)}
                         >
-                          <span className="font-semibold text-foreground">{program.name}</span>
-                          <span className="text-sm text-muted-foreground">{program.desc}</span>
+                          View All Programs →
                         </Link>
-                      ))}
-                      <Link
-                        to="/programs"
-                        className="mt-2 px-4 py-2 text-center text-primary font-medium hover:bg-primary/10 rounded-lg transition-colors"
-                      >
-                        View All Programs →
-                      </Link>
+                      </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+                  )}
+                </div>
+              ))}
+            </div>
 
-          {/* CTA Buttons */}
-          <div className="hidden lg:flex items-center gap-3">
-            <Link to="/student-login">
-              <Button variant="outline" size="sm">Student Login</Button>
-            </Link>
-            <Link to="/apply">
-              <Button variant="hero" size="sm">Apply Now</Button>
-            </Link>
-          </div>
+            {/* CTA Button */}
+            <div className="hidden md:block">
+              <Link
+                to="/apply"
+                className="text-sm font-normal text-white/90 hover:text-white transition-colors"
+              >
+                Apply
+              </Link>
+            </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden p-2 rounded-lg hover:bg-muted"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+            {/* Mobile Menu Button */}
+            <button
+              className="md:hidden p-2 -mr-2 text-white/80 hover:text-white transition-colors"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="lg:hidden bg-card border-t border-border animate-slide-down">
-            <div className="container py-4 space-y-2">
+          <div className="md:hidden bg-blue-600/95 backdrop-blur-xl border-t border-black/10">
+            <div className="container mx-auto px-4 py-4 space-y-1">
               {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className={cn(
-                    "block px-4 py-3 rounded-lg font-medium transition-colors",
-                    location.pathname === link.path
-                      ? "text-primary bg-primary/10"
-                      : "text-foreground hover:bg-muted"
+                <div key={link.name}>
+                  <Link
+                    to={link.path}
+                    className={cn(
+                      "block px-4 py-3 text-sm font-normal transition-colors rounded text-white",
+                      location.pathname === link.path
+                        ? "bg-white/10"
+                        : "text-white/80 hover:text-white hover:bg-white/10"
+                    )}
+                    onClick={() => {
+                      setIsOpen(false);
+                      setShowPrograms(false);
+                    }}
+                  >
+                    {link.name}
+                  </Link>
+                  {link.hasDropdown && (
+                    <div className="pl-4 space-y-1">
+                      {programs.map((program) => (
+                        <Link
+                          key={program.path}
+                          to={program.path}
+                          className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 rounded transition-colors"
+                          onClick={() => setIsOpen(false)}
+                        >
+                          {program.name}
+                        </Link>
+                      ))}
+                    </div>
                   )}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.name}
-                </Link>
+                </div>
               ))}
-              <div className="pt-4 flex flex-col gap-2">
-                <Link to="/student-login" onClick={() => setIsOpen(false)}>
-                  <Button variant="outline" className="w-full">Student Login</Button>
-                </Link>
-                <Link to="/apply" onClick={() => setIsOpen(false)}>
-                  <Button variant="hero" className="w-full">Apply Now</Button>
-                </Link>
-              </div>
+              <Link
+                to="/apply"
+                className="block px-4 py-3 mt-2 text-sm font-normal text-white/80 hover:text-white hover:bg-white/10 rounded transition-colors"
+                onClick={() => setIsOpen(false)}
+              >
+                Apply
+              </Link>
             </div>
           </div>
         )}

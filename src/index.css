@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    --background: 30 50% 98%;
+    --background: 210 40% 98%;
     --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
@@ -15,32 +15,32 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 24 95% 48%;
+    --primary: 222 84% 56%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 222 47% 11%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 222 47% 18%;
+    --secondary-foreground: 210 40% 98%;
 
-    --muted: 30 20% 94%;
+    --muted: 210 25% 95%;
     --muted-foreground: 222 20% 40%;
 
-    --accent: 160 84% 39%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 200 94% 40%;
+    --accent-foreground: 210 40% 98%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 30 20% 88%;
-    --input: 30 20% 88%;
-    --ring: 24 95% 48%;
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 222 84% 56%;
 
-    --radius: 0.75rem;
+    --radius: 0.25rem;
 
-    /* Custom Education Theme */
-    --hero-gradient: linear-gradient(135deg, hsl(24, 95%, 48%) 0%, hsl(30, 100%, 55%) 100%);
-    --card-shadow: 0 4px 20px -4px hsl(222 47% 11% / 0.1);
-    --card-shadow-hover: 0 12px 40px -8px hsl(24 95% 48% / 0.25);
-    --text-gradient: linear-gradient(135deg, hsl(24, 95%, 48%), hsl(30, 100%, 60%));
+    /* Custom Theme */
+    --hero-gradient: linear-gradient(135deg, hsl(222, 84%, 56%) 0%, hsl(222, 84%, 40%) 100%);
+    --card-shadow: 0 4px 20px -4px hsl(222 47% 11% / 0.08);
+    --card-shadow-hover: 0 12px 40px -8px hsl(222 84% 56% / 0.22);
+    --text-gradient: linear-gradient(135deg, hsl(222, 84%, 56%), hsl(222, 84%, 45%));
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -62,24 +62,24 @@
     --popover: 222 47% 8%;
     --popover-foreground: 30 20% 96%;
 
-    --primary: 24 95% 53%;
+    --primary: 222 84% 60%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 30 20% 90%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 222 24% 20%;
+    --secondary-foreground: 210 40% 98%;
 
-    --muted: 222 30% 15%;
+    --muted: 222 30% 18%;
     --muted-foreground: 30 10% 65%;
 
-    --accent: 160 84% 45%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 200 94% 47%;
+    --accent-foreground: 210 40% 98%;
 
     --destructive: 0 62% 30%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 222 30% 18%;
-    --input: 222 30% 18%;
-    --ring: 24 95% 53%;
+    --border: 222 30% 24%;
+    --input: 222 30% 24%;
+    --ring: 222 84% 60%;
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -97,12 +97,49 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground font-poppins antialiased;
+    @apply bg-background text-foreground font-poppins;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-smooth: always;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-poppins font-semibold tracking-tight;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  input, textarea, select, button {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Sharp borders - ensure 1px solid borders */
+  .rounded, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl {
+    border-width: 1px;
+    border-style: solid;
+  }
+  
+  /* Ensure crisp text rendering */
+  p, span, div, a, label {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Sharp focus outlines */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    outline-style: solid;
   }
 }
 

@@ -7,14 +7,11 @@ import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, ArrowRight, Shield, Clock, Award } from "lucide-react";
 
 const programs = [
-  "MBA - Master of Business Administration",
-  "MCA - Master of Computer Applications",
-  "M.Com - Master of Commerce",
-  "MA - Master of Arts",
-  "BBA - Bachelor of Business Administration",
-  "BCA - Bachelor of Computer Applications",
-  "B.Com - Bachelor of Commerce",
-  "BA - Bachelor of Arts",
+  "Diploma in Hotel Management (12 Months - 10th Pass)",
+  "Advance Diploma in Hotel Management (18 Months - 12th Pass)",
+  "P.G. Diploma in Hotel Management (12 Months - Any Degree)",
+  "Diploma in Food Production (12 Months - 10th Pass)",
+  "Diploma in Bartending (12 Months - 10th Pass)",
 ];
 
 const Apply = () => {

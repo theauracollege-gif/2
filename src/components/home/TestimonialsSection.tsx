@@ -3,23 +3,23 @@ import { Star, Quote } from "lucide-react";
 const testimonials = [
   {
     name: "Priya Sharma",
-    role: "MBA Graduate, 2024",
-    company: "Now at Google",
-    content: "EduVerse transformed my career. The flexibility to study while working helped me land my dream job at Google. The faculty support was exceptional.",
+    role: "Diploma in Hotel Management, 2024",
+    company: "Now at Taj Hotels",
+    content: "EduVerse transformed my career. The practical training in hotel management helped me land my dream job at Taj Hotels. The faculty support was exceptional.",
     rating: 5,
   },
   {
     name: "Rahul Verma",
-    role: "BCA Graduate, 2023",
-    company: "Software Engineer at Microsoft",
-    content: "The practical curriculum and industry connections at EduVerse prepared me well for the tech industry. Best decision I ever made!",
+    role: "Diploma in Food Production, 2023",
+    company: "Head Chef at Taj Hotels",
+    content: "The practical culinary training and industry connections at EduVerse prepared me well for the hospitality industry. Best decision I ever made!",
     rating: 5,
   },
   {
     name: "Anita Patel",
-    role: "M.Com Graduate, 2024",
-    company: "Finance Manager at Deloitte",
-    content: "The online learning experience was seamless. I could manage my job and studies effectively. Highly recommend to working professionals.",
+    role: "Advance Diploma in Hotel Management, 2024",
+    company: "Hotel Manager at Marriott",
+    content: "The comprehensive training experience was seamless. I could manage my job and studies effectively. Highly recommend to working professionals.",
     rating: 5,
   },
 ];

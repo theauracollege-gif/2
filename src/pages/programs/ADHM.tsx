@@ -1,0 +1,82 @@
+import { ProgramTemplate } from "./ProgramTemplate";
+
+const ADHM = () => {
+  return (
+    <ProgramTemplate
+      name="Advance Diploma in Hotel Management"
+      fullName="Advance Diploma in Hotel Management"
+      duration="18 Months"
+      fee="Contact Us for Details"
+      eligibility="12th Pass"
+      description="The Advanced Diploma in Hotel Management is an intensive program designed for students who want to pursue leadership roles in the hospitality industry. This comprehensive course covers advanced hotel operations, management principles, and strategic planning."
+      highlights={[
+        "Advanced curriculum for leadership roles",
+        "Comprehensive training in all hotel departments",
+        "Management and leadership skills development",
+        "Industry internships with top hotel chains",
+        "Expert faculty with international experience",
+        "State-of-the-art training facilities",
+        "Placement support in managerial positions",
+        "Networking opportunities with industry leaders",
+        "Global hospitality industry exposure",
+      ]}
+      specializations={[
+        "Hotel Operations Management",
+        "Revenue Management",
+        "Event Management",
+        "Culinary Management",
+        "Hospitality Marketing",
+      ]}
+      curriculum={[
+        {
+          semester: "Semester 1: Foundation & Operations",
+          subjects: [
+            "Principles of Hotel Management",
+            "Front Office Operations & Management",
+            "Housekeeping Management",
+            "Food & Beverage Operations",
+            "Food Production Techniques",
+            "Communication & Soft Skills",
+          ],
+        },
+        {
+          semester: "Semester 2: Management & Administration",
+          subjects: [
+            "Hotel Financial Management",
+            "Human Resource Management",
+            "Marketing & Sales in Hospitality",
+            "Event Planning & Management",
+            "Hotel Law & Regulations",
+            "Quality Management Systems",
+          ],
+        },
+        {
+          semester: "Semester 3: Advanced & Specialization",
+          subjects: [
+            "Strategic Hotel Management",
+            "Revenue Management & Pricing",
+            "Customer Relationship Management",
+            "Sustainable Hospitality Practices",
+            "Capstone Project",
+            "Industry Internship",
+          ],
+        },
+      ]}
+      careers={[
+        "Assistant Hotel Manager",
+        "Front Office Manager",
+        "Housekeeping Manager",
+        "Food & Beverage Manager",
+        "Event Manager",
+        "Revenue Manager",
+        "Operations Manager",
+        "Hotel Supervisor",
+        "Guest Services Manager",
+        "Hospitality Consultant",
+      ]}
+    />
+  );
+};
+
+export default ADHM;
+

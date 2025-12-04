@@ -5,43 +5,49 @@ import { Clock, Users, Award, ArrowRight, BookOpen, Briefcase } from "lucide-rea
 
 const allPrograms = [
   {
-    category: "Postgraduate Programs",
-    description: "Advance your career with our master's degrees",
+    category: "Hotel Management Programs",
+    description: "Comprehensive hospitality and culinary programs",
     programs: [
-      { name: "MBA", fullName: "Master of Business Administration", duration: "2 Years", fee: "₹1,20,000", path: "/programs/mba", specializations: ["Finance", "Marketing", "HR", "Operations"] },
-      { name: "MCA", fullName: "Master of Computer Applications", duration: "2 Years", fee: "₹1,00,000", path: "/programs/mca", specializations: ["AI/ML", "Cloud Computing", "Cybersecurity"] },
-      { name: "M.Com", fullName: "Master of Commerce", duration: "2 Years", fee: "₹80,000", path: "/programs/mcom", specializations: ["Accounting", "Finance", "Banking"] },
-      { name: "MA", fullName: "Master of Arts", duration: "2 Years", fee: "₹70,000", path: "/programs/ma", specializations: ["English", "Economics", "Political Science"] },
-      { name: "MSc", fullName: "Master of Science", duration: "2 Years", fee: "₹90,000", path: "/programs/msc", specializations: ["Data Science", "Mathematics", "Physics"] },
-    ],
-  },
-  {
-    category: "Undergraduate Programs",
-    description: "Start your academic journey with our bachelor's degrees",
-    programs: [
-      { name: "BBA", fullName: "Bachelor of Business Administration", duration: "3 Years", fee: "₹90,000", path: "/programs/bba", specializations: ["General Management", "Marketing", "Finance"] },
-      { name: "BCA", fullName: "Bachelor of Computer Applications", duration: "3 Years", fee: "₹85,000", path: "/programs/bca", specializations: ["Programming", "Web Development", "Database"] },
-      { name: "B.Com", fullName: "Bachelor of Commerce", duration: "3 Years", fee: "₹60,000", path: "/programs/bcom", specializations: ["Accounting", "Taxation", "Finance"] },
-      { name: "BA", fullName: "Bachelor of Arts", duration: "3 Years", fee: "₹50,000", path: "/programs/ba", specializations: ["English", "History", "Sociology"] },
-      { name: "BSc", fullName: "Bachelor of Science", duration: "3 Years", fee: "₹70,000", path: "/programs/bsc", specializations: ["IT", "Mathematics", "Statistics"] },
-    ],
-  },
-  {
-    category: "Diploma Programs",
-    description: "Skill-focused short-term programs",
-    programs: [
-      { name: "PGDM", fullName: "Post Graduate Diploma in Management", duration: "1 Year", fee: "₹60,000", path: "/programs/pgdm", specializations: ["Business Management", "Marketing"] },
-      { name: "PGDCA", fullName: "PG Diploma in Computer Applications", duration: "1 Year", fee: "₹45,000", path: "/programs/pgdca", specializations: ["Programming", "Software Development"] },
-      { name: "DCA", fullName: "Diploma in Computer Applications", duration: "1 Year", fee: "₹30,000", path: "/programs/dca", specializations: ["Basic Computing", "Office Tools"] },
-    ],
-  },
-  {
-    category: "Certificate Programs",
-    description: "Quick skill enhancement courses",
-    programs: [
-      { name: "Digital Marketing", fullName: "Certificate in Digital Marketing", duration: "6 Months", fee: "₹25,000", path: "/programs/digital-marketing", specializations: ["SEO", "Social Media", "PPC"] },
-      { name: "Data Analytics", fullName: "Certificate in Data Analytics", duration: "6 Months", fee: "₹30,000", path: "/programs/data-analytics", specializations: ["Excel", "SQL", "Python"] },
-      { name: "Cyber Security", fullName: "Certificate in Cyber Security", duration: "6 Months", fee: "₹35,000", path: "/programs/cyber-security", specializations: ["Network Security", "Ethical Hacking"] },
+      {
+        name: "DHM",
+        fullName: "Diploma in Hotel Management",
+        duration: "12 Months",
+        fee: "Contact Us",
+        path: "/programs/dhm",
+        specializations: ["Hotel Operations", "Eligibility: 10th"],
+      },
+      {
+        name: "ADHM",
+        fullName: "Advance Diploma in Hotel Management",
+        duration: "18 Months",
+        fee: "Contact Us",
+        path: "/programs/adhm",
+        specializations: ["Advanced Hotel Management", "Eligibility: 12th"],
+      },
+      {
+        name: "PGDHM",
+        fullName: "P.G. Diploma in Hotel Management",
+        duration: "12 Months",
+        fee: "Contact Us",
+        path: "/programs/pgdhm",
+        specializations: ["Postgraduate Level", "Eligibility: Any Degree"],
+      },
+      {
+        name: "DFP",
+        fullName: "Diploma in Food Production",
+        duration: "12 Months",
+        fee: "Contact Us",
+        path: "/programs/dfp",
+        specializations: ["Culinary Arts", "Eligibility: 10th"],
+      },
+      {
+        name: "DB",
+        fullName: "Diploma in Bartending",
+        duration: "12 Months",
+        fee: "Contact Us",
+        path: "/programs/db",
+        specializations: ["Beverage Management", "Eligibility: 10th"],
+      },
     ],
   },
 ];
@@ -55,8 +61,8 @@ const Programs = () => {
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">Our Programs</h1>
             <p className="text-xl opacity-90">
-              Choose from 100+ UGC-entitled online degree programs designed to shape your future. 
-              Flexible learning, industry-relevant curriculum, and career support included.
+              Comprehensive hotel management and hospitality programs designed to shape your career in the hospitality industry. 
+              Practical training, industry-relevant curriculum, and placement support included.
             </p>
           </div>
         </div>

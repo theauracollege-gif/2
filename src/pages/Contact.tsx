@@ -7,9 +7,15 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 const contactInfo = [
-  { icon: Phone, title: "Phone", value: "1800-123-456", subtitle: "Toll Free (9 AM - 8 PM)", href: "tel:+1800123456" },
-  { icon: Mail, title: "Email", value: "info@eduverse.edu", subtitle: "We reply within 24 hours", href: "mailto:info@eduverse.edu" },
-  { icon: MapPin, title: "Address", value: "123 Education Street", subtitle: "Knowledge City, IN 110001", href: "#" },
+  { icon: Phone, title: "College Director", value: "+91 79818 44032", subtitle: "Anuganti Mahesh Goud", href: "tel:+917981844032" },
+  { icon: Phone, title: "Principal", value: "+91 77027 87674", subtitle: "Santosh Chinthala", href: "tel:+917702787674" },
+  {
+    icon: MapPin,
+    title: "College Address",
+    value: "HNO:6-5-93, Machili Bazar, Near Bustand",
+    subtitle: "Opp. Birthright by Rainbow Hospital, Hanumakonda City, 506011",
+    href: "#",
+  },
   { icon: Clock, title: "Office Hours", value: "Mon - Sat", subtitle: "9:00 AM - 6:00 PM", href: "#" },
 ];
 
@@ -137,8 +143,10 @@ const Contact = () => {
                   <MapPin className="h-16 w-16 text-primary mx-auto mb-4" />
                   <h3 className="text-xl font-semibold text-foreground mb-2">Visit Our Campus</h3>
                   <p className="text-muted-foreground mb-4">
-                    123 Education Street<br />
-                    Knowledge City, IN 110001
+                    HNO:6-5-93, Machili Bazar<br />
+                    Near Bustand, Hanumakonda City<br />
+                    Opposite to Birthright by Rainbow Hospital<br />
+                    Postal Code: 506011
                   </p>
                   <a
                     href="https://maps.google.com"

@@ -22,10 +22,11 @@ const documents = [
 ];
 
 const eligibility = [
-  { program: "Undergraduate (BBA, BCA, B.Com, BA)", criteria: "10+2 from recognized board with minimum 50% marks" },
-  { program: "Postgraduate (MBA, MCA, M.Com, MA)", criteria: "Bachelor's degree from recognized university with minimum 50% marks" },
-  { program: "Diploma Programs", criteria: "10+2 or equivalent qualification" },
-  { program: "Certificate Programs", criteria: "10+2 or working professionals" },
+  { program: "Diploma in Hotel Management", criteria: "10th pass from recognized board" },
+  { program: "Advance Diploma in Hotel Management", criteria: "12th pass from recognized board" },
+  { program: "P.G. Diploma in Hotel Management", criteria: "Any degree from recognized university" },
+  { program: "Diploma in Food Production", criteria: "10th pass from recognized board" },
+  { program: "Diploma in Bartending", criteria: "10th pass from recognized board" },
 ];
 
 const Admissions = () => {

@@ -11,10 +11,10 @@ const stats = [
 ];
 
 const successStories = [
-  { name: "Rahul Sharma", batch: "MBA 2020", role: "VP Engineering, Google", story: "EduVerse gave me the flexibility to learn while working. The MBA program transformed my career trajectory." },
-  { name: "Priya Patel", batch: "BCA 2019", role: "Founder, TechStartup", story: "The entrepreneurship support at EduVerse helped me launch my startup. Now we're a team of 50+." },
-  { name: "Arun Kumar", batch: "M.Com 2021", role: "CFO, MNC", story: "The rigorous curriculum and industry exposure prepared me for leadership roles in finance." },
-  { name: "Sneha Reddy", batch: "MCA 2020", role: "Data Scientist, Microsoft", story: "The AI/ML specialization at EduVerse was comprehensive. Landed my dream job right after graduation." },
+  { name: "Rahul Sharma", batch: "Advance Diploma in Hotel Management 2020", role: "Hotel Manager, Taj Hotels", story: "EduVerse gave me the flexibility to learn while working. The hotel management program transformed my career trajectory in the hospitality industry." },
+  { name: "Priya Patel", batch: "Diploma in Hotel Management 2019", role: "Restaurant Owner", story: "The entrepreneurship support at EduVerse helped me launch my restaurant. Now we're a team of 50+." },
+  { name: "Arun Kumar", batch: "P.G. Diploma in Hotel Management 2021", role: "General Manager, Luxury Hotel", story: "The rigorous curriculum and industry exposure prepared me for leadership roles in hospitality management." },
+  { name: "Sneha Reddy", batch: "Diploma in Bartending 2020", role: "Bar Manager, Five-Star Hotel", story: "The comprehensive bartending training at EduVerse was excellent. Landed my dream job right after graduation." },
 ];
 
 const Alumni = () => {

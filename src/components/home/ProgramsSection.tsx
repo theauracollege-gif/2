@@ -1,24 +1,46 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Clock, Users, Award } from "lucide-react";
+import { ArrowRight, Clock, Award, GraduationCap } from "lucide-react";
 
 const programs = [
   {
-    category: "Postgraduate",
+    category: "Hotel Management",
     programs: [
-      { name: "MBA", fullName: "Master of Business Administration", duration: "2 Years", path: "/programs/mba" },
-      { name: "MCA", fullName: "Master of Computer Applications", duration: "2 Years", path: "/programs/mca" },
-      { name: "M.Com", fullName: "Master of Commerce", duration: "2 Years", path: "/programs/mcom" },
-      { name: "MA", fullName: "Master of Arts", duration: "2 Years", path: "/programs/ma" },
-    ],
-  },
-  {
-    category: "Undergraduate",
-    programs: [
-      { name: "BBA", fullName: "Bachelor of Business Administration", duration: "3 Years", path: "/programs/bba" },
-      { name: "BCA", fullName: "Bachelor of Computer Applications", duration: "3 Years", path: "/programs/bca" },
-      { name: "B.Com", fullName: "Bachelor of Commerce", duration: "3 Years", path: "/programs/bcom" },
-      { name: "BA", fullName: "Bachelor of Arts", duration: "3 Years", path: "/programs/ba" },
+      {
+        name: "DHM",
+        fullName: "Diploma in Hotel Management",
+        duration: "12 Months",
+        eligibility: "10th",
+        path: "/programs/dhm",
+      },
+      {
+        name: "ADHM",
+        fullName: "Advance Diploma in Hotel Management",
+        duration: "18 Months",
+        eligibility: "12th",
+        path: "/programs/adhm",
+      },
+      {
+        name: "PGDHM",
+        fullName: "P.G. Diploma in Hotel Management",
+        duration: "12 Months",
+        eligibility: "Any Degree",
+        path: "/programs/pgdhm",
+      },
+      {
+        name: "DFP",
+        fullName: "Diploma in Food Production",
+        duration: "12 Months",
+        eligibility: "10th",
+        path: "/programs/dfp",
+      },
+      {
+        name: "DB",
+        fullName: "Diploma in Bartending",
+        duration: "12 Months",
+        eligibility: "10th",
+        path: "/programs/db",
+      },
     ],
   },
 ];
@@ -32,10 +54,10 @@ export function ProgramsSection() {
             Our Programs
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Explore Online <span className="text-gradient">Degree Programs</span>
+            Explore <span className="text-gradient">Hotel Management Programs</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Choose from 100+ UGC-entitled programs designed to advance your career
+            Comprehensive hospitality and culinary programs designed to advance your career in the hospitality industry
           </p>
         </div>
 
@@ -46,25 +68,34 @@ export function ProgramsSection() {
                 <Award className="h-5 w-5 text-primary" />
                 {category.category} Programs
               </h3>
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 items-stretch">
                 {category.programs.map((program) => (
                   <Link
                     key={program.path}
                     to={program.path}
-                    className="group bg-card rounded-2xl p-6 card-shadow hover:card-shadow-hover transition-all duration-300 hover:-translate-y-2 border border-border hover:border-primary/30"
+                    className="group h-full flex flex-col bg-card rounded-2xl p-6 card-shadow hover:card-shadow-hover transition-all duration-300 hover:-translate-y-2 border border-border hover:border-primary/30"
                   >
-                    <div className="h-12 w-12 hero-gradient rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                      <span className="text-lg font-bold text-primary-foreground">{program.name.charAt(0)}</span>
+                    <div className="flex-1 flex flex-col">
+                      <div className="h-12 w-12 hero-gradient rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span className="text-lg font-bold text-primary-foreground">{program.name.charAt(0)}</span>
+                      </div>
+                      <h4 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                        {program.name}
+                      </h4>
+                      <p className="text-sm text-muted-foreground mb-4">{program.fullName}</p>
+                      <div className="flex items-center justify-between text-xs md:text-sm mb-3">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-[11px] md:text-xs text-muted-foreground">
+                          <GraduationCap className="h-3.5 w-3.5" />
+                          Eligibility: {program.eligibility}
+                        </span>
+                        <span className="flex items-center gap-1 text-muted-foreground">
+                          <Clock className="h-4 w-4" /> {program.duration}
+                        </span>
+                      </div>
                     </div>
-                    <h4 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                      {program.name}
-                    </h4>
-                    <p className="text-sm text-muted-foreground mb-4">{program.fullName}</p>
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="flex items-center gap-1 text-muted-foreground">
-                        <Clock className="h-4 w-4" /> {program.duration}
-                      </span>
-                      <span className="text-primary font-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                    <div className="flex items-center justify-between text-sm pt-1 border-t border-border/60 mt-2">
+                      <span className="text-xs text-muted-foreground">On-campus practical training</span>
+                      <span className="text-primary font-medium group-hover:translate-x-1 transition-transform flex items-center gap-1 text-sm">
                         Learn More <ArrowRight className="h-4 w-4" />
                       </span>
                     </div>

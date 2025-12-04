@@ -3,18 +3,16 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ScrollToTop } from "./components/ScrollToTop";
 
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Programs from "./pages/Programs";
-import MBA from "./pages/programs/MBA";
-import MCA from "./pages/programs/MCA";
-import BBA from "./pages/programs/BBA";
-import BCA from "./pages/programs/BCA";
-import BCom from "./pages/programs/BCom";
-import BA from "./pages/programs/BA";
-import MCom from "./pages/programs/MCom";
-import MA from "./pages/programs/MA";
+import DHM from "./pages/programs/DHM";
+import ADHM from "./pages/programs/ADHM";
+import PGDHM from "./pages/programs/PGDHM";
+import DFP from "./pages/programs/DFP";
+import DB from "./pages/programs/DB";
 import Admissions from "./pages/Admissions";
 import Placements from "./pages/Placements";
 import Contact from "./pages/Contact";
@@ -39,18 +37,16 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/programs" element={<Programs />} />
-          <Route path="/programs/mba" element={<MBA />} />
-          <Route path="/programs/mca" element={<MCA />} />
-          <Route path="/programs/bba" element={<BBA />} />
-          <Route path="/programs/bca" element={<BCA />} />
-          <Route path="/programs/bcom" element={<BCom />} />
-          <Route path="/programs/ba" element={<BA />} />
-          <Route path="/programs/mcom" element={<MCom />} />
-          <Route path="/programs/ma" element={<MA />} />
+          <Route path="/programs/dhm" element={<DHM />} />
+          <Route path="/programs/adhm" element={<ADHM />} />
+          <Route path="/programs/pgdhm" element={<PGDHM />} />
+          <Route path="/programs/dfp" element={<DFP />} />
+          <Route path="/programs/db" element={<DB />} />
           <Route path="/admissions" element={<Admissions />} />
           <Route path="/placements" element={<Placements />} />
           <Route path="/contact" element={<Contact />} />

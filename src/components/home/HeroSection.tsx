@@ -4,101 +4,123 @@ import { ArrowRight, Play, Award, Users, BookOpen } from "lucide-react";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 hero-gradient opacity-95" />
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-30" />
+    <section className="relative overflow-hidden bg-gradient-to-b from-background via-background to-muted/60">
+      <div className="pointer-events-none absolute inset-x-0 -top-40 h-80 bg-gradient-to-b from-primary/15 to-transparent blur-3xl" />
 
-      <div className="container relative py-16 md:py-24 lg:py-32">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container relative py-16 md:py-20 lg:py-24">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Content */}
-          <div className="space-y-8 text-primary-foreground">
-            <div className="inline-flex items-center gap-2 bg-primary-foreground/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium">
+          <div className="space-y-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-primary/5 px-3 py-1 text-xs md:text-sm text-primary">
               <Award className="h-4 w-4" />
-              <span>UGC Entitled University | NAAC A++ Accredited</span>
+              <span>UGC Entitled | NAAC A++ | Industry-aligned programs</span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-              Transform Your Future with{" "}
-              <span className="text-secondary">Online Education</span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight text-foreground">
+              Launch your{" "}
+              <span className="text-primary">Hotel Management</span>{" "}
+              career with confidence.
             </h1>
 
-            <p className="text-lg md:text-xl opacity-90 max-w-xl">
-              Join 50,000+ students learning from India's top-ranked university. 
-              Get UGC-recognized degrees with flexible learning and industry-ready curriculum.
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
+              Future-ready diplomas in Hotel Management, Food Production and Bartending,
+              designed with 5★ hotel partners and taught by experienced industry faculty.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-3">
               <Link to="/apply">
-                <Button variant="white" size="xl" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full sm:w-auto">
                   Apply Now <ArrowRight className="h-5 w-5" />
                 </Button>
               </Link>
               <Link to="/programs">
-                <Button variant="heroOutline" size="xl" className="w-full sm:w-auto">
+                <Button variant="outline" size="lg" className="w-full sm:w-auto">
                   <Play className="h-5 w-5" /> Explore Programs
                 </Button>
               </Link>
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-primary-foreground/20">
-              <div>
-                <div className="text-3xl md:text-4xl font-bold">50K+</div>
-                <div className="text-sm opacity-80">Students Enrolled</div>
+            {/* Stats strip */}
+            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border/60 max-w-xl">
+              <div className="space-y-1">
+                <div className="text-2xl md:text-3xl font-semibold text-foreground">10K+</div>
+                <div className="text-[11px] md:text-xs text-muted-foreground uppercase tracking-wide">
+                  Hospitality alumni
+                </div>
               </div>
-              <div>
-                <div className="text-3xl md:text-4xl font-bold">100+</div>
-                <div className="text-sm opacity-80">Programs Offered</div>
+              <div className="space-y-1">
+                <div className="text-2xl md:text-3xl font-semibold text-foreground">20+</div>
+                <div className="text-[11px] md:text-xs text-muted-foreground uppercase tracking-wide">
+                  Years of expertise
+                </div>
               </div>
-              <div>
-                <div className="text-3xl md:text-4xl font-bold">95%</div>
-                <div className="text-sm opacity-80">Placement Rate</div>
+              <div className="space-y-1">
+                <div className="text-2xl md:text-3xl font-semibold text-foreground">95%</div>
+                <div className="text-[11px] md:text-xs text-muted-foreground uppercase tracking-wide">
+                  Placement rate
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Image/Visual */}
-          <div className="relative hidden lg:block">
-            <div className="relative z-10">
-              <div className="bg-card rounded-2xl shadow-2xl p-6 animate-float">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="h-12 w-12 rounded-full hero-gradient flex items-center justify-center">
-                    <BookOpen className="h-6 w-6 text-primary-foreground" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-foreground">Admissions Open</div>
-                    <div className="text-sm text-muted-foreground">January 2026 Batch</div>
-                  </div>
+          {/* Visual side */}
+          <div className="relative mt-8 lg:mt-0">
+            <div className="relative rounded-3xl border border-border bg-card/60 backdrop-blur-sm shadow-lg p-5 md:p-6 lg:p-7">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="h-11 w-11 rounded-2xl bg-primary/10 flex items-center justify-center">
+                  <BookOpen className="h-5 w-5 text-primary" />
                 </div>
-                <div className="space-y-3">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Application Deadline</span>
-                    <span className="font-semibold text-primary">Dec 31, 2025</span>
-                  </div>
-                  <div className="h-2 bg-muted rounded-full overflow-hidden">
-                    <div className="h-full w-3/4 hero-gradient rounded-full" />
-                  </div>
-                  <p className="text-xs text-muted-foreground">75% seats filled</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating Cards */}
-            <div className="absolute -top-4 -right-4 bg-card rounded-xl shadow-lg p-4 animate-pulse-slow">
-              <div className="flex items-center gap-3">
-                <Users className="h-8 w-8 text-primary" />
                 <div>
-                  <div className="text-2xl font-bold text-foreground">2,500+</div>
-                  <div className="text-xs text-muted-foreground">Live Students</div>
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground">January 2026 intake</p>
+                  <p className="text-sm md:text-base font-medium text-foreground">
+                    Diploma programs in Hotel Management
+                  </p>
                 </div>
               </div>
-            </div>
 
-            <div className="absolute -bottom-4 -left-4 bg-accent text-accent-foreground rounded-xl shadow-lg p-4">
-              <div className="flex items-center gap-2">
-                <Award className="h-6 w-6" />
-                <span className="font-semibold">20% Scholarship</span>
+              <div className="rounded-2xl border border-dashed border-border/70 bg-muted/40 p-4 mb-5">
+                <div className="flex items-center justify-between gap-4 mb-3 text-xs md:text-sm">
+                  <span className="text-muted-foreground">Application deadline</span>
+                  <span className="font-medium text-primary">31 Dec 2025</span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-border overflow-hidden mb-2">
+                  <div className="h-full w-[75%] rounded-full bg-primary" />
+                </div>
+                <p className="text-[11px] md:text-xs text-muted-foreground flex items-center justify-between">
+                  <span>Seats filled</span>
+                  <span className="font-medium text-foreground">75%</span>
+                </p>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 text-xs md:text-sm">
+                <div className="rounded-xl bg-background p-3 border border-border/70">
+                  <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">
+                    Live training
+                  </p>
+                  <p className="font-medium text-foreground">Hotel labs</p>
+                </div>
+                <div className="rounded-xl bg-background p-3 border border-border/70">
+                  <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">
+                    Mode
+                  </p>
+                  <p className="font-medium text-foreground">Hybrid</p>
+                </div>
+                <div className="rounded-xl bg-background p-3 border border-border/70">
+                  <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">
+                    Duration
+                  </p>
+                  <p className="font-medium text-foreground">1–1.5 yrs</p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex items-center justify-between rounded-2xl bg-primary/5 px-4 py-3 border border-primary/15">
+                <div className="flex items-center gap-2 text-xs md:text-sm">
+                  <Users className="h-4 w-4 text-primary" />
+                  <span className="text-muted-foreground">Placed with 5★ hotel brands</span>
+                </div>
+                <span className="text-xs font-medium text-primary hidden sm:inline">
+                  2,500+ students
+                </span>
               </div>
             </div>
           </div>
