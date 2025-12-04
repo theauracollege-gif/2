@@ -8,6 +8,7 @@ const DB = () => {
       duration="12 Months"
       fee="Contact Us for Details"
       eligibility="10th Pass"
+      image="/Diploma in Bartending.avif"
       description="The Diploma in Bartending program provides comprehensive training in mixology, beverage service, bar operations, and customer service. Learn to create classic and modern cocktails, manage bar inventory, and provide exceptional beverage service in hotels, restaurants, and bars."
       highlights={[
         "Comprehensive mixology training",

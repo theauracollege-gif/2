@@ -8,6 +8,7 @@ const ADHM = () => {
       duration="18 Months"
       fee="Contact Us for Details"
       eligibility="12th Pass"
+      image="/Advance Diploma in Hotel Management.avif"
       description="The Advanced Diploma in Hotel Management is an intensive program designed for students who want to pursue leadership roles in the hospitality industry. This comprehensive course covers advanced hotel operations, management principles, and strategic planning."
       highlights={[
         "Advanced curriculum for leadership roles",

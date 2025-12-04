@@ -8,6 +8,7 @@ const DFP = () => {
       duration="12 Months"
       fee="Contact Us for Details"
       eligibility="10th Pass"
+      image="/Diploma in Food Production.avif"
       description="The Diploma in Food Production program provides comprehensive training in culinary arts, kitchen operations, food safety, and menu planning. Learn from experienced chefs and gain hands-on experience in professional kitchen environments."
       highlights={[
         "Hands-on training in professional kitchens",

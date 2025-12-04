@@ -8,6 +8,7 @@ const PGDHM = () => {
       duration="12 Months"
       fee="Contact Us for Details"
       eligibility="Any Degree"
+      image="/P.G. Diploma in Hotel Management.avif"
       description="The Post Graduate Diploma in Hotel Management is designed for graduates who want to transition into the hospitality industry or advance their careers. This program provides advanced management skills and strategic knowledge for leadership positions in hotels and hospitality organizations."
       highlights={[
         "Postgraduate level program for degree holders",

@@ -14,6 +14,7 @@ const allPrograms = [
         duration: "12 Months",
         fee: "Contact Us",
         path: "/programs/dhm",
+        image: "/Diploma in Hotel Management.avif",
         specializations: ["Hotel Operations", "Eligibility: 10th"],
       },
       {
@@ -22,6 +23,7 @@ const allPrograms = [
         duration: "18 Months",
         fee: "Contact Us",
         path: "/programs/adhm",
+        image: "/Advance Diploma in Hotel Management.avif",
         specializations: ["Advanced Hotel Management", "Eligibility: 12th"],
       },
       {
@@ -30,6 +32,7 @@ const allPrograms = [
         duration: "12 Months",
         fee: "Contact Us",
         path: "/programs/pgdhm",
+        image: "/P.G. Diploma in Hotel Management.avif",
         specializations: ["Postgraduate Level", "Eligibility: Any Degree"],
       },
       {
@@ -38,6 +41,7 @@ const allPrograms = [
         duration: "12 Months",
         fee: "Contact Us",
         path: "/programs/dfp",
+        image: "/Diploma in Food Production.avif",
         specializations: ["Culinary Arts", "Eligibility: 10th"],
       },
       {
@@ -46,6 +50,7 @@ const allPrograms = [
         duration: "12 Months",
         fee: "Contact Us",
         path: "/programs/db",
+        image: "/Diploma in Bartending.avif",
         specializations: ["Beverage Management", "Eligibility: 10th"],
       },
     ],
@@ -81,37 +86,46 @@ const Programs = () => {
                 {category.programs.map((program) => (
                   <div
                     key={program.path}
-                    className="bg-card rounded-2xl p-6 card-shadow hover:card-shadow-hover transition-all duration-300 hover:-translate-y-1 border border-border group"
+                    className="min-h-[400px] rounded-2xl overflow-hidden card-shadow hover:card-shadow-hover transition-all duration-300 hover:-translate-y-1 border border-border group relative bg-muted"
+                    style={{
+                      backgroundImage: `url("${program.image}")`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                      backgroundRepeat: 'no-repeat',
+                    }}
                   >
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="h-14 w-14 hero-gradient rounded-xl flex items-center justify-center">
-                        <BookOpen className="h-7 w-7 text-primary-foreground" />
-                      </div>
-                      <span className="px-3 py-1 bg-accent/10 text-accent text-sm font-medium rounded-full">
-                        {program.duration}
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
-                      {program.name}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mb-4">{program.fullName}</p>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {program.specializations.slice(0, 3).map((spec, i) => (
-                        <span key={i} className="px-2 py-1 bg-muted text-muted-foreground text-xs rounded-md">
-                          {spec}
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80 z-0"></div>
+                    <div className="relative z-10 p-6 h-full flex flex-col">
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="h-14 w-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                          <BookOpen className="h-7 w-7 text-white" />
+                        </div>
+                        <span className="px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-sm font-medium rounded-full">
+                          {program.duration}
                         </span>
-                      ))}
-                    </div>
-                    <div className="flex items-center justify-between pt-4 border-t border-border">
-                      <div>
-                        <span className="text-xs text-muted-foreground">Total Fee</span>
-                        <div className="text-lg font-bold text-primary">{program.fee}</div>
                       </div>
-                      <Link to={program.path}>
-                        <Button variant="outline" size="sm">
-                          View Details <ArrowRight className="h-4 w-4" />
-                        </Button>
-                      </Link>
+                      <h3 className="text-xl font-bold text-white mb-1 group-hover:text-primary transition-colors">
+                        {program.name}
+                      </h3>
+                      <p className="text-sm text-white/90 mb-4">{program.fullName}</p>
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {program.specializations.slice(0, 3).map((spec, i) => (
+                          <span key={i} className="px-2 py-1 bg-white/20 backdrop-blur-sm text-white text-xs rounded-md">
+                            {spec}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex items-center justify-between pt-4 border-t border-white/20 mt-auto">
+                        <div>
+                          <span className="text-xs text-white/80">Total Fee</span>
+                          <div className="text-lg font-bold text-white">{program.fee}</div>
+                        </div>
+                        <Link to={program.path}>
+                          <Button variant="outline" size="sm" className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20">
+                            View Details <ArrowRight className="h-4 w-4" />
+                          </Button>
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 ))}
