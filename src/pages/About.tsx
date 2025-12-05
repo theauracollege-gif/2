@@ -1,7 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Users, Award, Globe, Target, Eye, Heart, ArrowRight, CheckCircle } from "lucide-react";
+import { Users, Award, Globe, Target, Eye, Heart, ArrowRight, CheckCircle, Sparkles, Building2, TrendingUp, Rocket } from "lucide-react";
 
 const stats = [
   { value: "50,000+", label: "Students Enrolled" },
@@ -21,8 +21,15 @@ const About = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="hero-gradient text-primary-foreground py-20">
-        <div className="container">
+      <section className="relative text-white py-12 md:py-16 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')"
+          }}
+        ></div>
+        <div className="absolute inset-0 bg-black/60"></div>
+        <div className="container relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">About EduVerse</h1>
             <p className="text-xl opacity-90">
@@ -79,20 +86,51 @@ const About = () => {
                 </Button>
               </Link>
             </div>
-            <div className="bg-muted rounded-2xl p-8">
-              <h3 className="text-xl font-semibold text-foreground mb-6">Milestones</h3>
-              <div className="space-y-4">
+            <div className="space-y-6">
+              {/* Header */}
+              <div className="flex items-center gap-3 mb-6">
+                <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center shadow-md">
+                  <Award className="h-6 w-6 text-primary-foreground" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-foreground">Milestones</h3>
+                  <p className="text-sm text-muted-foreground">Our Journey Through Time</p>
+                </div>
+              </div>
+
+              {/* Card Grid Layout */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
-                  { year: "2010", event: "EduVerse founded with 5 programs" },
-                  { year: "2015", event: "UGC entitled status received" },
-                  { year: "2018", event: "NAAC A++ accreditation achieved" },
-                  { year: "2020", event: "Crossed 25,000 students" },
-                  { year: "2023", event: "Global recognition with THE rankings" },
-                  { year: "2024", event: "50,000+ students enrolled" },
+                  { year: "2010", event: "EduVerse founded with 5 programs", icon: Rocket, color: "from-blue-500 to-cyan-500", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
+                  { year: "2015", event: "UGC entitled status received", icon: Award, color: "from-purple-500 to-pink-500", bgColor: "bg-purple-50 dark:bg-purple-950/20" },
+                  { year: "2018", event: "NAAC A++ accreditation achieved", icon: Building2, color: "from-green-500 to-emerald-500", bgColor: "bg-green-50 dark:bg-green-950/20" },
+                  { year: "2020", event: "Crossed 25,000 students", icon: Users, color: "from-orange-500 to-red-500", bgColor: "bg-orange-50 dark:bg-orange-950/20" },
+                  { year: "2023", event: "Global recognition with THE rankings", icon: Globe, color: "from-indigo-500 to-blue-500", bgColor: "bg-indigo-50 dark:bg-indigo-950/20" },
+                  { year: "2024", event: "50,000+ students enrolled", icon: TrendingUp, color: "from-yellow-500 to-orange-500", bgColor: "bg-yellow-50 dark:bg-yellow-950/20" },
                 ].map((item, i) => (
-                  <div key={i} className="flex gap-4">
-                    <div className="font-bold text-primary">{item.year}</div>
-                    <div className="text-muted-foreground">{item.event}</div>
+                  <div 
+                    key={i} 
+                    className={`group relative overflow-hidden rounded-xl ${item.bgColor} p-5 border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:-translate-y-1`}
+                  >
+                    {/* Background Gradient Effect */}
+                    <div className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
+                    
+                    <div className="relative z-10">
+                      <div className="flex items-start justify-between mb-4">
+                        <div className={`h-12 w-12 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300`}>
+                          <item.icon className="h-6 w-6 text-white" />
+                        </div>
+                        <span className="px-3 py-1 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-primary font-bold text-sm rounded-full shadow-sm">
+                          {item.year}
+                        </span>
+                      </div>
+                      <p className="text-foreground font-medium leading-relaxed text-sm md:text-base">
+                        {item.event}
+                      </p>
+                    </div>
+                    
+                    {/* Decorative Corner */}
+                    <div className={`absolute -bottom-4 -right-4 h-24 w-24 bg-gradient-to-br ${item.color} opacity-10 rounded-full blur-2xl group-hover:opacity-20 transition-opacity`}></div>
                   </div>
                 ))}
               </div>
@@ -104,24 +142,24 @@ const About = () => {
       {/* Vision & Mission */}
       <section className="py-20 bg-muted/50">
         <div className="container">
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-card rounded-2xl p-8 card-shadow">
-              <div className="h-14 w-14 hero-gradient rounded-xl flex items-center justify-center mb-6">
-                <Eye className="h-7 w-7 text-primary-foreground" />
+          <div className="grid grid-cols-2 gap-4 md:gap-8">
+            <div className="bg-card rounded-xl md:rounded-2xl p-4 md:p-8 card-shadow">
+              <div className="h-10 w-10 md:h-14 md:w-14 hero-gradient rounded-lg md:rounded-xl flex items-center justify-center mb-4 md:mb-6">
+                <Eye className="h-5 w-5 md:h-7 md:w-7 text-primary-foreground" />
               </div>
-              <h3 className="text-2xl font-bold text-foreground mb-4">Our Vision</h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <h3 className="text-lg md:text-2xl font-bold text-foreground mb-2 md:mb-4">Our Vision</h3>
+              <p className="text-xs md:text-base text-muted-foreground leading-relaxed">
                 To be the world's most accessible and trusted online university, empowering 
                 millions of learners to achieve their dreams through quality education and 
                 innovative learning experiences.
               </p>
             </div>
-            <div className="bg-card rounded-2xl p-8 card-shadow">
-              <div className="h-14 w-14 hero-gradient rounded-xl flex items-center justify-center mb-6">
-                <Target className="h-7 w-7 text-primary-foreground" />
+            <div className="bg-card rounded-xl md:rounded-2xl p-4 md:p-8 card-shadow">
+              <div className="h-10 w-10 md:h-14 md:w-14 hero-gradient rounded-lg md:rounded-xl flex items-center justify-center mb-4 md:mb-6">
+                <Target className="h-5 w-5 md:h-7 md:w-7 text-primary-foreground" />
               </div>
-              <h3 className="text-2xl font-bold text-foreground mb-4">Our Mission</h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <h3 className="text-lg md:text-2xl font-bold text-foreground mb-2 md:mb-4">Our Mission</h3>
+              <p className="text-xs md:text-base text-muted-foreground leading-relaxed">
                 To provide flexible, affordable, and industry-relevant education that 
                 prepares students for successful careers while fostering innovation, 
                 critical thinking, and lifelong learning.
@@ -140,14 +178,14 @@ const About = () => {
               The principles that guide everything we do
             </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {values.map((value, i) => (
-              <div key={i} className="bg-card rounded-2xl p-6 text-center card-shadow hover:card-shadow-hover transition-all">
-                <div className="h-14 w-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <value.icon className="h-7 w-7 text-primary" />
+              <div key={i} className="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 text-center card-shadow hover:card-shadow-hover transition-all">
+                <div className="h-10 w-10 md:h-14 md:w-14 bg-primary/10 rounded-lg md:rounded-xl flex items-center justify-center mx-auto mb-3 md:mb-4">
+                  <value.icon className="h-5 w-5 md:h-7 md:w-7 text-primary" />
                 </div>
-                <h3 className="font-semibold text-lg text-foreground mb-2">{value.title}</h3>
-                <p className="text-sm text-muted-foreground">{value.desc}</p>
+                <h3 className="font-semibold text-sm md:text-lg text-foreground mb-1 md:mb-2">{value.title}</h3>
+                <p className="text-xs md:text-sm text-muted-foreground">{value.desc}</p>
               </div>
             ))}
           </div>

@@ -4,10 +4,20 @@ import { ArrowRight, Play, Award, Users, BookOpen } from "lucide-react";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-background via-background to-muted/60">
-      <div className="pointer-events-none absolute inset-x-0 -top-40 h-80 bg-gradient-to-b from-primary/15 to-transparent blur-3xl" />
+    <section className="relative overflow-hidden">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url('/home-hero.webp')"
+        }}
+      ></div>
+      {/* Black Overlay */}
+      <div className="absolute inset-0 bg-black/60"></div>
+      {/* Gradient Overlay */}
+      <div className="pointer-events-none absolute inset-x-0 -top-40 h-80 bg-gradient-to-b from-primary/15 to-transparent blur-3xl opacity-50" />
 
-      <div className="container relative py-16 md:py-20 lg:py-24">
+      <div className="container relative z-10 py-12 md:py-16 lg:py-20">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Content */}
           <div className="space-y-7">
@@ -16,13 +26,13 @@ export function HeroSection() {
               <span>UGC Entitled | NAAC A++ | Industry-aligned programs</span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight text-foreground">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight text-white">
               Launch your{" "}
-              <span className="text-primary">Hotel Management</span>{" "}
+              <span className="text-yellow-300">Hotel Management</span>{" "}
               career with confidence.
             </h1>
 
-            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
+            <p className="text-base md:text-lg text-white/90 max-w-xl leading-relaxed">
               Future-ready diplomas in Hotel Management, Food Production and Bartending,
               designed with 5★ hotel partners and taught by experienced industry faculty.
             </p>
@@ -41,22 +51,22 @@ export function HeroSection() {
             </div>
 
             {/* Stats strip */}
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border/60 max-w-xl">
+            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/20 max-w-xl">
               <div className="space-y-1">
-                <div className="text-2xl md:text-3xl font-semibold text-foreground">10K+</div>
-                <div className="text-[11px] md:text-xs text-muted-foreground uppercase tracking-wide">
+                <div className="text-2xl md:text-3xl font-semibold text-white">10K+</div>
+                <div className="text-[11px] md:text-xs text-white/70 uppercase tracking-wide">
                   Hospitality alumni
                 </div>
               </div>
               <div className="space-y-1">
-                <div className="text-2xl md:text-3xl font-semibold text-foreground">20+</div>
-                <div className="text-[11px] md:text-xs text-muted-foreground uppercase tracking-wide">
+                <div className="text-2xl md:text-3xl font-semibold text-white">20+</div>
+                <div className="text-[11px] md:text-xs text-white/70 uppercase tracking-wide">
                   Years of expertise
                 </div>
               </div>
               <div className="space-y-1">
-                <div className="text-2xl md:text-3xl font-semibold text-foreground">95%</div>
-                <div className="text-[11px] md:text-xs text-muted-foreground uppercase tracking-wide">
+                <div className="text-2xl md:text-3xl font-semibold text-white">95%</div>
+                <div className="text-[11px] md:text-xs text-white/70 uppercase tracking-wide">
                   Placement rate
                 </div>
               </div>

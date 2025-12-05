@@ -33,8 +33,15 @@ const Apply = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="hero-gradient text-primary-foreground py-12">
-        <div className="container">
+      <section className="relative text-white py-10 md:py-12 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')"
+          }}
+        ></div>
+        <div className="absolute inset-0 bg-black/60"></div>
+        <div className="container relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-3xl md:text-4xl font-bold mb-4">Apply for Admission</h1>
             <p className="text-lg opacity-90">

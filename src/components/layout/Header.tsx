@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const programs = [
@@ -22,6 +22,7 @@ const navLinks = [
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [showPrograms, setShowPrograms] = useState(false);
+  const [showMobilePrograms, setShowMobilePrograms] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
@@ -138,48 +139,163 @@ export function Header() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden bg-blue-600/95 backdrop-blur-xl border-t border-black/10">
-            <div className="container mx-auto px-4 py-4 space-y-1">
-              {navLinks.map((link) => (
-                <div key={link.name}>
-                  <Link
-                    to={link.path}
-                    className={cn(
-                      "block px-4 py-3 text-sm font-normal transition-colors rounded text-white",
-                      location.pathname === link.path
-                        ? "bg-white/10"
-                        : "text-white/80 hover:text-white hover:bg-white/10"
-                    )}
-                    onClick={() => {
-                      setIsOpen(false);
-                      setShowPrograms(false);
-                    }}
-                  >
-                    {link.name}
-                  </Link>
-                  {link.hasDropdown && (
-                    <div className="pl-4 space-y-1">
-                      {programs.map((program) => (
-                        <Link
-                          key={program.path}
-                          to={program.path}
-                          className="block px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 rounded transition-colors"
-                          onClick={() => setIsOpen(false)}
-                        >
-                          {program.name}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-              <Link
-                to="/apply"
-                className="block px-4 py-3 mt-2 text-sm font-normal text-white/80 hover:text-white hover:bg-white/10 rounded transition-colors"
+          <div className="md:hidden fixed inset-0 top-14 bg-white z-50 overflow-y-auto">
+            <div className="relative min-h-full">
+              {/* Close Button */}
+              <button
+                className="absolute top-4 right-4 z-10 p-2 text-gray-600 hover:text-gray-900 transition-colors"
                 onClick={() => setIsOpen(false)}
+                aria-label="Close menu"
               >
-                Apply
-              </Link>
+                <X className="h-6 w-6" />
+              </button>
+
+              {/* Navigation Links */}
+              <div className="px-4 pt-6 pb-4 space-y-1">
+                {navLinks.map((link) => (
+                  <div key={link.name}>
+                    {link.hasDropdown ? (
+                      <>
+                        <button
+                          className={cn(
+                            "w-full flex items-center justify-between px-4 py-3 text-sm font-normal transition-colors rounded text-gray-800 hover:bg-gray-100",
+                            location.pathname === link.path && "bg-gray-100"
+                          )}
+                          onClick={() => setShowMobilePrograms(!showMobilePrograms)}
+                        >
+                          <span>{link.name}</span>
+                          <ChevronDown
+                            className={cn(
+                              "h-4 w-4 transition-transform duration-200",
+                              showMobilePrograms && "rotate-180"
+                            )}
+                          />
+                        </button>
+                        {showMobilePrograms && (
+                          <div className="mt-1 ml-2 border-l-2 border-gray-200 pl-3 space-y-1">
+                            {programs.map((program) => (
+                              <Link
+                                key={program.path}
+                                to={program.path}
+                                className="block px-3 py-2.5 text-sm text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded transition-colors"
+                                onClick={() => {
+                                  setIsOpen(false);
+                                  setShowMobilePrograms(false);
+                                }}
+                              >
+                                <div className="font-medium">{program.name}</div>
+                                <div className="text-xs text-gray-500 mt-0.5">{program.desc}</div>
+                              </Link>
+                            ))}
+                            <Link
+                              to="/programs"
+                              className="block px-3 py-2 mt-1 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded transition-colors font-medium"
+                              onClick={() => {
+                                setIsOpen(false);
+                                setShowMobilePrograms(false);
+                              }}
+                            >
+                              View All Programs →
+                            </Link>
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <Link
+                        to={link.path}
+                        className={cn(
+                          "block px-4 py-3 text-sm font-normal transition-colors rounded text-gray-800 hover:bg-gray-100",
+                          location.pathname === link.path && "bg-gray-100"
+                        )}
+                        onClick={() => {
+                          setIsOpen(false);
+                          setShowMobilePrograms(false);
+                        }}
+                      >
+                        {link.name}
+                      </Link>
+                    )}
+                  </div>
+                ))}
+                <Link
+                  to="/apply"
+                  className="block px-4 py-3 mt-2 text-sm font-normal text-gray-800 hover:bg-gray-100 rounded transition-colors"
+                  onClick={() => {
+                    setIsOpen(false);
+                    setShowMobilePrograms(false);
+                  }}
+                >
+                  Apply
+                </Link>
+              </div>
+
+              {/* Contact Us Section */}
+              <div className="bg-gray-50 mt-4 px-4 py-6">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Contact Us</h3>
+                
+                <div className="space-y-4">
+                  {/* Phone Numbers */}
+                  <a
+                    href="tel:+917981844032"
+                    className="flex items-start gap-3 text-gray-700 hover:text-gray-900 transition-colors"
+                  >
+                    <Phone className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm">+91 79818 44032</span>
+                  </a>
+                  <a
+                    href="tel:+917702787674"
+                    className="flex items-start gap-3 text-gray-700 hover:text-gray-900 transition-colors"
+                  >
+                    <Phone className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm">+91 77027 87674</span>
+                  </a>
+
+                  {/* Email */}
+                  <a
+                    href="mailto:info@auracollege.com"
+                    className="flex items-start gap-3 text-gray-700 hover:text-gray-900 transition-colors"
+                  >
+                    <Mail className="h-5 w-5 text-red-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-sm">info@auracollege.com</span>
+                  </a>
+
+                  {/* Address */}
+                  <div className="flex items-start gap-3 text-gray-700">
+                    <MapPin className="h-5 w-5 text-yellow-600 mt-0.5 flex-shrink-0" />
+                    <div className="text-sm">
+                      <div>HNO:6-5-93, Machili Bazar, Near Bustand</div>
+                      <div>Opp. Birthright by Rainbow Hospital</div>
+                      <div>Hanumakonda City, 506011</div>
+                    </div>
+                  </div>
+
+                  {/* WhatsApp */}
+                  <a
+                    href="https://wa.me/917981844032"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 text-gray-700 hover:text-gray-900 transition-colors"
+                  >
+                    <MessageCircle className="h-5 w-5 text-green-600 flex-shrink-0" />
+                    <span className="text-sm">WhatsApp Us</span>
+                  </a>
+                </div>
+
+                {/* Google Maps */}
+                <div className="mt-6 rounded-lg overflow-hidden border border-gray-200">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.5!2d79.55!3d18.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDAwJzAwLjAiTiA3OcKwMzMnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin&q=HNO:6-5-93,+Machili+Bazar,+Near+Bustand,+Hanumakonda+City,+506011"
+                    width="100%"
+                    height="200"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="w-full"
+                    title="College Location"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         )}

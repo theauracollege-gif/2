@@ -11,8 +11,18 @@ const jobs = [
 
 const Careers = () => (
   <Layout>
-    <section className="hero-gradient text-primary-foreground py-20">
-      <div className="container"><h1 className="text-4xl md:text-5xl font-bold mb-6">Careers at EduVerse</h1><p className="text-xl opacity-90">Join our mission to transform education</p></div>
+    <section className="relative text-white py-12 md:py-16 overflow-hidden">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')"
+        }}
+      ></div>
+      <div className="absolute inset-0 bg-black/60"></div>
+      <div className="container relative z-10">
+        <h1 className="text-4xl md:text-5xl font-bold mb-6">Careers at EduVerse</h1>
+        <p className="text-xl opacity-90">Join our mission to transform education</p>
+      </div>
     </section>
     <section className="py-16 bg-background">
       <div className="container">

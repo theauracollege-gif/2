@@ -35,8 +35,15 @@ const Contact = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="hero-gradient text-primary-foreground py-20">
-        <div className="container">
+      <section className="relative text-white py-12 md:py-16 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url('https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')"
+          }}
+        ></div>
+        <div className="absolute inset-0 bg-black/60"></div>
+        <div className="container relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
             <p className="text-xl opacity-90">
@@ -49,19 +56,19 @@ const Contact = () => {
       {/* Contact Info */}
       <section className="py-16 bg-card">
         <div className="container">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {contactInfo.map((item, i) => (
               <a
                 key={i}
                 href={item.href}
-                className="bg-background rounded-2xl p-6 text-center card-shadow hover:card-shadow-hover transition-all group"
+                className="bg-background rounded-xl md:rounded-2xl p-4 md:p-6 text-center card-shadow hover:card-shadow-hover transition-all group"
               >
-                <div className="h-14 w-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-primary transition-colors">
-                  <item.icon className="h-7 w-7 text-primary group-hover:text-primary-foreground transition-colors" />
+                <div className="h-10 w-10 md:h-14 md:w-14 bg-primary/10 rounded-lg md:rounded-xl flex items-center justify-center mx-auto mb-3 md:mb-4 group-hover:bg-primary transition-colors">
+                  <item.icon className="h-5 w-5 md:h-7 md:w-7 text-primary group-hover:text-primary-foreground transition-colors" />
                 </div>
-                <h3 className="font-semibold text-foreground mb-1">{item.title}</h3>
-                <p className="text-primary font-medium">{item.value}</p>
-                <p className="text-sm text-muted-foreground">{item.subtitle}</p>
+                <h3 className="font-semibold text-xs md:text-base text-foreground mb-1">{item.title}</h3>
+                <p className="text-primary font-medium text-xs md:text-base">{item.value}</p>
+                <p className="text-xs md:text-sm text-muted-foreground mt-1">{item.subtitle}</p>
               </a>
             ))}
           </div>
@@ -163,28 +170,6 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Quick Links */}
-      <section className="py-16 bg-muted/50">
-        <div className="container">
-          <h2 className="text-2xl font-bold text-foreground mb-6 text-center">Quick Links</h2>
-          <div className="grid md:grid-cols-4 gap-4 max-w-3xl mx-auto">
-            {[
-              { label: "Admissions", path: "/admissions" },
-              { label: "Programs", path: "/programs" },
-              { label: "Fee Structure", path: "/fee-structure" },
-              { label: "FAQs", path: "/faqs" },
-            ].map((link, i) => (
-              <a
-                key={i}
-                href={link.path}
-                className="bg-card rounded-xl p-4 text-center card-shadow hover:card-shadow-hover hover:bg-primary hover:text-primary-foreground transition-all"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
     </Layout>
   );
 };

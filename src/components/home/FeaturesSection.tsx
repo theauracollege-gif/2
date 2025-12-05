@@ -59,17 +59,17 @@ export function FeaturesSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {features.map((feature, index) => (
             <div
               key={index}
-              className="bg-card rounded-2xl p-6 card-shadow hover:card-shadow-hover transition-all duration-300 hover:-translate-y-1 group"
+              className="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 card-shadow hover:card-shadow-hover transition-all duration-300 hover:-translate-y-1 group"
             >
-              <div className="h-12 w-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary group-hover:scale-110 transition-all">
-                <feature.icon className="h-6 w-6 text-primary group-hover:text-primary-foreground transition-colors" />
+              <div className="h-10 w-10 md:h-12 md:w-12 bg-primary/10 rounded-lg md:rounded-xl flex items-center justify-center mb-3 md:mb-4 group-hover:bg-primary group-hover:scale-110 transition-all">
+                <feature.icon className="h-5 w-5 md:h-6 md:w-6 text-primary group-hover:text-primary-foreground transition-colors" />
               </div>
-              <h3 className="font-semibold text-lg text-foreground mb-2">{feature.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
+              <h3 className="font-semibold text-sm md:text-lg text-foreground mb-1 md:mb-2 line-clamp-2">{feature.title}</h3>
+              <p className="text-xs md:text-sm text-muted-foreground leading-relaxed line-clamp-3">{feature.description}</p>
             </div>
           ))}
         </div>
