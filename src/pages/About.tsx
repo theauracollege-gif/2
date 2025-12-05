@@ -2,6 +2,8 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Users, Award, Globe, Target, Eye, Heart, ArrowRight, CheckCircle, Sparkles, Building2, TrendingUp, Rocket } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import { cn } from "@/lib/utils";
 
 const stats = [
   { value: "10,000+", label: "Students Enrolled" },
@@ -17,7 +19,99 @@ const values = [
   { icon: Globe, title: "Industry Partnerships", desc: "Strong connections with leading hotel chains worldwide" },
 ];
 
+// Animated Stat Card Component
+function StatCard({ stat, index }: { stat: typeof stats[0]; index: number }) {
+  const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
+  return (
+    <div 
+      ref={ref}
+      className={cn(
+        "text-center transition-all duration-700",
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+      )}
+      style={{ transitionDelay: `${index * 100}ms` }}
+    >
+      <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{stat.value}</div>
+      <div className="text-muted-foreground">{stat.label}</div>
+    </div>
+  );
+}
+
+// Animated Milestone Card Component
+function MilestoneCard({ item, index }: { item: any; index: number }) {
+  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  return (
+    <div 
+      ref={ref}
+      key={index} 
+      className={cn(
+        `group relative overflow-hidden rounded-xl ${item.bgColor} p-5 border border-border/50 hover:border-primary/30 transition-all duration-500 hover:shadow-lg hover:-translate-y-1`,
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+      )}
+      style={{ transitionDelay: `${index * 100}ms` }}
+    >
+      {/* Background Gradient Effect */}
+      <div className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
+      
+      <div className="relative z-10">
+        <div className="flex items-start justify-between mb-4">
+          <div className={`h-12 w-12 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300`}>
+            <item.icon className="h-6 w-6 text-white" />
+          </div>
+          <span className="px-3 py-1 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-primary font-bold text-sm rounded-full shadow-sm">
+            {item.year}
+          </span>
+        </div>
+        <p className="text-foreground font-medium leading-relaxed text-sm md:text-base">
+          {item.event}
+        </p>
+      </div>
+      
+      {/* Decorative Corner */}
+      <div className={`absolute -bottom-4 -right-4 h-24 w-24 bg-gradient-to-br ${item.color} opacity-10 rounded-full blur-2xl group-hover:opacity-20 transition-opacity`}></div>
+    </div>
+  );
+}
+
+// Animated Value Card Component
+function ValueCard({ value, index }: { value: typeof values[0]; index: number }) {
+  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+  return (
+    <div 
+      ref={ref}
+      key={index} 
+      className={cn(
+        "bg-card rounded-xl md:rounded-2xl p-4 md:p-6 text-center card-shadow hover:card-shadow-hover transition-all duration-500",
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+      )}
+      style={{ transitionDelay: `${index * 100}ms` }}
+    >
+      <div className="h-10 w-10 md:h-14 md:w-14 bg-primary/10 rounded-lg md:rounded-xl flex items-center justify-center mx-auto mb-3 md:mb-4">
+        <value.icon className="h-5 w-5 md:h-7 md:w-7 text-primary" />
+      </div>
+      <h3 className="font-semibold text-sm md:text-lg text-foreground mb-1 md:mb-2">{value.title}</h3>
+      <p className="text-xs md:text-sm text-muted-foreground">{value.desc}</p>
+    </div>
+  );
+}
+
 const About = () => {
+  const storyLeftRef = useScrollAnimation({ threshold: 0.2 });
+  const storyRightRef = useScrollAnimation({ threshold: 0.2 });
+  const visionRef = useScrollAnimation({ threshold: 0.2 });
+  const missionRef = useScrollAnimation({ threshold: 0.2 });
+  const valuesHeaderRef = useScrollAnimation({ threshold: 0.2 });
+  const ctaRef = useScrollAnimation({ threshold: 0.2 });
+
+  const milestones = [
+    { year: "2010", event: "Aura College founded with 5 programs", icon: Rocket, color: "from-blue-500 to-cyan-500", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
+    { year: "2015", event: "UGC entitled status received", icon: Award, color: "from-purple-500 to-pink-500", bgColor: "bg-purple-50 dark:bg-purple-950/20" },
+    { year: "2018", event: "NAAC A++ accreditation achieved", icon: Building2, color: "from-green-500 to-emerald-500", bgColor: "bg-green-50 dark:bg-green-950/20" },
+    { year: "2020", event: "Crossed 5,000 students", icon: Users, color: "from-orange-500 to-red-500", bgColor: "bg-orange-50 dark:bg-orange-950/20" },
+    { year: "2023", event: "Partnership with leading hotel chains", icon: Globe, color: "from-indigo-500 to-blue-500", bgColor: "bg-indigo-50 dark:bg-indigo-950/20" },
+    { year: "2024", event: "10,000+ students enrolled", icon: TrendingUp, color: "from-yellow-500 to-orange-500", bgColor: "bg-yellow-50 dark:bg-yellow-950/20" },
+  ];
+
   return (
     <Layout>
       {/* Hero */}
@@ -45,10 +139,7 @@ const About = () => {
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{stat.value}</div>
-                <div className="text-muted-foreground">{stat.label}</div>
-              </div>
+              <StatCard key={i} stat={stat} index={i} />
             ))}
           </div>
         </div>
@@ -58,7 +149,10 @@ const About = () => {
       <section className="py-20 bg-background">
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <div ref={storyLeftRef.ref} className={cn(
+              "transition-all duration-700",
+              storyLeftRef.isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
+            )}>
               <span className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
                 Our Story
               </span>
@@ -86,7 +180,10 @@ const About = () => {
                 </Button>
               </Link>
             </div>
-            <div className="space-y-6">
+            <div ref={storyRightRef.ref} className={cn(
+              "space-y-6 transition-all duration-700",
+              storyRightRef.isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
+            )} style={{ transitionDelay: "200ms" }}>
               {/* Header */}
               <div className="flex items-center gap-3 mb-6">
                 <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center shadow-md">
@@ -100,38 +197,8 @@ const About = () => {
 
               {/* Card Grid Layout */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {[
-                  { year: "2010", event: "Aura College founded with 5 programs", icon: Rocket, color: "from-blue-500 to-cyan-500", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
-                  { year: "2015", event: "UGC entitled status received", icon: Award, color: "from-purple-500 to-pink-500", bgColor: "bg-purple-50 dark:bg-purple-950/20" },
-                  { year: "2018", event: "NAAC A++ accreditation achieved", icon: Building2, color: "from-green-500 to-emerald-500", bgColor: "bg-green-50 dark:bg-green-950/20" },
-                  { year: "2020", event: "Crossed 5,000 students", icon: Users, color: "from-orange-500 to-red-500", bgColor: "bg-orange-50 dark:bg-orange-950/20" },
-                  { year: "2023", event: "Partnership with leading hotel chains", icon: Globe, color: "from-indigo-500 to-blue-500", bgColor: "bg-indigo-50 dark:bg-indigo-950/20" },
-                  { year: "2024", event: "10,000+ students enrolled", icon: TrendingUp, color: "from-yellow-500 to-orange-500", bgColor: "bg-yellow-50 dark:bg-yellow-950/20" },
-                ].map((item, i) => (
-                  <div 
-                    key={i} 
-                    className={`group relative overflow-hidden rounded-xl ${item.bgColor} p-5 border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:-translate-y-1`}
-                  >
-                    {/* Background Gradient Effect */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
-                    
-                    <div className="relative z-10">
-                      <div className="flex items-start justify-between mb-4">
-                        <div className={`h-12 w-12 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                          <item.icon className="h-6 w-6 text-white" />
-                        </div>
-                        <span className="px-3 py-1 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-primary font-bold text-sm rounded-full shadow-sm">
-                          {item.year}
-                        </span>
-                      </div>
-                      <p className="text-foreground font-medium leading-relaxed text-sm md:text-base">
-                        {item.event}
-                      </p>
-                    </div>
-                    
-                    {/* Decorative Corner */}
-                    <div className={`absolute -bottom-4 -right-4 h-24 w-24 bg-gradient-to-br ${item.color} opacity-10 rounded-full blur-2xl group-hover:opacity-20 transition-opacity`}></div>
-                  </div>
+                {milestones.map((item, i) => (
+                  <MilestoneCard key={i} item={item} index={i} />
                 ))}
               </div>
             </div>
@@ -143,7 +210,10 @@ const About = () => {
       <section className="py-20 bg-muted/50">
         <div className="container">
           <div className="grid grid-cols-2 gap-4 md:gap-8">
-            <div className="bg-card rounded-xl md:rounded-2xl p-4 md:p-8 card-shadow">
+            <div ref={visionRef.ref} className={cn(
+              "bg-card rounded-xl md:rounded-2xl p-4 md:p-8 card-shadow transition-all duration-700",
+              visionRef.isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
+            )}>
               <div className="h-10 w-10 md:h-14 md:w-14 hero-gradient rounded-lg md:rounded-xl flex items-center justify-center mb-4 md:mb-6">
                 <Eye className="h-5 w-5 md:h-7 md:w-7 text-primary-foreground" />
               </div>
@@ -154,7 +224,10 @@ const About = () => {
                 practical training, and industry partnerships.
               </p>
             </div>
-            <div className="bg-card rounded-xl md:rounded-2xl p-4 md:p-8 card-shadow">
+            <div ref={missionRef.ref} className={cn(
+              "bg-card rounded-xl md:rounded-2xl p-4 md:p-8 card-shadow transition-all duration-700",
+              missionRef.isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
+            )} style={{ transitionDelay: "200ms" }}>
               <div className="h-10 w-10 md:h-14 md:w-14 hero-gradient rounded-lg md:rounded-xl flex items-center justify-center mb-4 md:mb-6">
                 <Target className="h-5 w-5 md:h-7 md:w-7 text-primary-foreground" />
               </div>
@@ -172,7 +245,10 @@ const About = () => {
       {/* Values */}
       <section className="py-20 bg-background">
         <div className="container">
-          <div className="text-center mb-12">
+          <div ref={valuesHeaderRef.ref} className={cn(
+            "text-center mb-12 transition-all duration-700",
+            valuesHeaderRef.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          )}>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Our Core Values</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               The principles that guide everything we do
@@ -180,13 +256,7 @@ const About = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {values.map((value, i) => (
-              <div key={i} className="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 text-center card-shadow hover:card-shadow-hover transition-all">
-                <div className="h-10 w-10 md:h-14 md:w-14 bg-primary/10 rounded-lg md:rounded-xl flex items-center justify-center mx-auto mb-3 md:mb-4">
-                  <value.icon className="h-5 w-5 md:h-7 md:w-7 text-primary" />
-                </div>
-                <h3 className="font-semibold text-sm md:text-lg text-foreground mb-1 md:mb-2">{value.title}</h3>
-                <p className="text-xs md:text-sm text-muted-foreground">{value.desc}</p>
-              </div>
+              <ValueCard key={i} value={value} index={i} />
             ))}
           </div>
         </div>
@@ -195,15 +265,20 @@ const About = () => {
       {/* CTA */}
       <section className="py-20 hero-gradient text-primary-foreground">
         <div className="container text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Join Aura College?</h2>
-          <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
-            Take the first step towards your dream career. Apply now for our January 2026 batch.
-          </p>
-          <Link to="/apply">
-            <Button variant="white" size="xl">
-              Apply Now <ArrowRight className="h-5 w-5" />
-            </Button>
-          </Link>
+          <div ref={ctaRef.ref} className={cn(
+            "transition-all duration-700",
+            ctaRef.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          )}>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Join Aura College?</h2>
+            <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+              Take the first step towards your dream career. Apply now for our January 2026 batch.
+            </p>
+            <Link to="/apply">
+              <Button variant="white" size="xl">
+                Apply Now <ArrowRight className="h-5 w-5" />
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
     </Layout>
