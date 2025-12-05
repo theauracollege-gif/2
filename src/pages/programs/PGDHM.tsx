@@ -9,30 +9,30 @@ const PGDHM = () => {
       fee="Contact Us for Details"
       eligibility="Any Degree"
       image="/P.G. Diploma in Hotel Management.avif"
-      description="The Post Graduate Diploma in Hotel Management is designed for graduates who want to transition into the hospitality industry or advance their careers. This program provides advanced management skills and strategic knowledge for leadership positions in hotels and hospitality organizations."
+      description="The Post Graduate Diploma in Hotel Management is designed for graduates who want to transition into the hotel management industry or advance their careers. This program provides advanced management skills and strategic knowledge for leadership positions in hotels and hotel management organizations."
       highlights={[
         "Postgraduate level program for degree holders",
         "Advanced management and leadership training",
-        "Strategic hospitality business knowledge",
+        "Strategic hotel management business knowledge",
         "Industry partnerships with leading hotel chains",
         "Executive-level placement assistance",
-        "International hospitality exposure",
+        "International hotel management exposure",
         "Research and analytical skills development",
-        "Networking with hospitality professionals",
+        "Networking with hotel management professionals",
         "Career transition support for graduates",
       ]}
       specializations={[
         "Strategic Hotel Management",
         "Revenue & Yield Management",
-        "International Hospitality Operations",
-        "Hospitality Entrepreneurship",
+        "International Hotel Operations",
+        "Hotel Management Entrepreneurship",
         "Luxury Hotel Management",
       ]}
       curriculum={[
         {
           semester: "Term 1: Core Management",
           subjects: [
-            "Strategic Hospitality Management",
+            "Strategic Hotel Management",
             "Financial Management for Hotels",
             "Marketing & Brand Management",
             "Human Resource Management",
@@ -44,10 +44,10 @@ const PGDHM = () => {
           semester: "Term 2: Advanced Specialization",
           subjects: [
             "Revenue Management & Pricing Strategies",
-            "International Hospitality Operations",
+            "International Hotel Operations",
             "Customer Experience Management",
-            "Digital Marketing in Hospitality",
-            "Sustainable Hospitality Practices",
+            "Digital Marketing in Hotel Management",
+            "Sustainable Hotel Management Practices",
             "Leadership & Team Management",
           ],
         },
@@ -55,8 +55,8 @@ const PGDHM = () => {
           semester: "Term 3: Capstone & Industry",
           subjects: [
             "Strategic Business Planning",
-            "Hospitality Entrepreneurship",
-            "Global Hospitality Trends",
+            "Hotel Management Entrepreneurship",
+            "Global Hotel Management Trends",
             "Industry Research Project",
             "Executive Internship",
             "Thesis/Dissertation",
@@ -71,7 +71,7 @@ const PGDHM = () => {
         "Human Resources Manager",
         "Food & Beverage Director",
         "Event Management Director",
-        "Hospitality Consultant",
+        "Hotel Management Consultant",
         "Hotel Chain Executive",
         "Entrepreneur (Hotel/Restaurant Owner)",
       ]}

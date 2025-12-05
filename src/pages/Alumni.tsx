@@ -11,10 +11,10 @@ const stats = [
 ];
 
 const successStories = [
-  { name: "Rahul Sharma", batch: "Advance Diploma in Hotel Management 2020", role: "Hotel Manager, Taj Hotels", story: "EduVerse gave me the flexibility to learn while working. The hotel management program transformed my career trajectory in the hospitality industry." },
-  { name: "Priya Patel", batch: "Diploma in Hotel Management 2019", role: "Restaurant Owner", story: "The entrepreneurship support at EduVerse helped me launch my restaurant. Now we're a team of 50+." },
-  { name: "Arun Kumar", batch: "P.G. Diploma in Hotel Management 2021", role: "General Manager, Luxury Hotel", story: "The rigorous curriculum and industry exposure prepared me for leadership roles in hospitality management." },
-  { name: "Sneha Reddy", batch: "Diploma in Bartending 2020", role: "Bar Manager, Five-Star Hotel", story: "The comprehensive bartending training at EduVerse was excellent. Landed my dream job right after graduation." },
+  { name: "Rahul Sharma", batch: "Advance Diploma in Hotel Management 2020", role: "Hotel Manager, Taj Hotels", story: "Aura College gave me the flexibility to learn while working. The hotel management program transformed my career trajectory in the hotel management industry." },
+  { name: "Priya Patel", batch: "Diploma in Hotel Management 2019", role: "Restaurant Owner", story: "The entrepreneurship support at Aura College helped me launch my restaurant. Now we're a team of 50+." },
+  { name: "Arun Kumar", batch: "P.G. Diploma in Hotel Management 2021", role: "General Manager, Luxury Hotel", story: "The rigorous curriculum and industry exposure prepared me for leadership roles in hotel management." },
+  { name: "Sneha Reddy", batch: "Diploma in Bartending 2020", role: "Bar Manager, Five-Star Hotel", story: "The comprehensive bartending training at Aura College was excellent. Landed my dream job right after graduation." },
 ];
 
 const Alumni = () => {
@@ -105,7 +105,7 @@ const Alumni = () => {
       <section className="py-16 hero-gradient text-primary-foreground">
         <div className="container text-center">
           <h2 className="text-3xl font-bold mb-4">Become Part of Our Global Alumni Network</h2>
-          <p className="text-lg opacity-90 mb-8">Join EduVerse and connect with 50,000+ successful professionals</p>
+          <p className="text-lg opacity-90 mb-8">Join Aura College and connect with thousands of successful hotel management professionals</p>
           <Link to="/apply">
             <Button variant="white" size="xl">
               Apply Now <ArrowRight className="h-5 w-5" />

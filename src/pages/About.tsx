@@ -4,17 +4,17 @@ import { Link } from "react-router-dom";
 import { Users, Award, Globe, Target, Eye, Heart, ArrowRight, CheckCircle, Sparkles, Building2, TrendingUp, Rocket } from "lucide-react";
 
 const stats = [
-  { value: "50,000+", label: "Students Enrolled" },
-  { value: "100+", label: "Programs Offered" },
-  { value: "500+", label: "Expert Faculty" },
+  { value: "10,000+", label: "Students Enrolled" },
+  { value: "5+", label: "Programs Offered" },
+  { value: "50+", label: "Expert Faculty" },
   { value: "95%", label: "Placement Rate" },
 ];
 
 const values = [
-  { icon: Target, title: "Excellence", desc: "Committed to delivering world-class education" },
-  { icon: Eye, title: "Innovation", desc: "Embracing technology for better learning" },
-  { icon: Heart, title: "Student-Centric", desc: "Putting students at the heart of everything" },
-  { icon: Globe, title: "Global Reach", desc: "Education accessible to everyone, everywhere" },
+  { icon: Target, title: "Excellence", desc: "Committed to delivering world-class hotel management education" },
+  { icon: Eye, title: "Innovation", desc: "Embracing modern hotel management practices and industry trends" },
+  { icon: Heart, title: "Student-Centric", desc: "Putting students at the heart of everything we do" },
+  { icon: Globe, title: "Industry Partnerships", desc: "Strong connections with leading hotel chains worldwide" },
 ];
 
 const About = () => {
@@ -31,10 +31,10 @@ const About = () => {
         <div className="absolute inset-0 bg-black/60"></div>
         <div className="container relative z-10">
           <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">About EduVerse</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">About Aura College</h1>
             <p className="text-xl opacity-90">
-              Transforming lives through quality online education since 2010. 
-              We're India's leading online university, committed to making world-class education accessible to all.
+              Transforming lives through quality hotel management education since 2010. 
+              We're India's leading hotel management college, committed to making world-class hotel management education accessible to all.
             </p>
           </div>
         </div>
@@ -63,21 +63,21 @@ const About = () => {
                 Our Story
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-                Pioneering Online Education in India
+                Pioneering Hotel Management Education in India
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Founded in 2010, EduVerse began with a simple mission: to make quality education accessible 
+                  Founded in 2010, Aura College began with a simple mission: to make quality hotel management education accessible 
                   to every aspiring student regardless of their location or circumstances.
                 </p>
                 <p>
-                  Over the years, we've grown from a small initiative to India's most trusted online university, 
-                  serving 50,000+ students across 100+ programs. Our journey has been marked by continuous 
+                  Over the years, we've grown from a small initiative to India's most trusted hotel management college, 
+                  serving thousands of students across hotel management, food production, and bartending programs. Our journey has been marked by continuous 
                   innovation, academic excellence, and unwavering commitment to student success.
                 </p>
                 <p>
                   Today, we stand as a UGC-entitled, NAAC A++ accredited institution, recognized globally 
-                  for our quality education and industry partnerships.
+                  for our quality hotel management education and partnerships with leading hotel chains.
                 </p>
               </div>
               <Link to="/programs" className="inline-block mt-6">
@@ -101,12 +101,12 @@ const About = () => {
               {/* Card Grid Layout */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
-                  { year: "2010", event: "EduVerse founded with 5 programs", icon: Rocket, color: "from-blue-500 to-cyan-500", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
+                  { year: "2010", event: "Aura College founded with 5 programs", icon: Rocket, color: "from-blue-500 to-cyan-500", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
                   { year: "2015", event: "UGC entitled status received", icon: Award, color: "from-purple-500 to-pink-500", bgColor: "bg-purple-50 dark:bg-purple-950/20" },
                   { year: "2018", event: "NAAC A++ accreditation achieved", icon: Building2, color: "from-green-500 to-emerald-500", bgColor: "bg-green-50 dark:bg-green-950/20" },
-                  { year: "2020", event: "Crossed 25,000 students", icon: Users, color: "from-orange-500 to-red-500", bgColor: "bg-orange-50 dark:bg-orange-950/20" },
-                  { year: "2023", event: "Global recognition with THE rankings", icon: Globe, color: "from-indigo-500 to-blue-500", bgColor: "bg-indigo-50 dark:bg-indigo-950/20" },
-                  { year: "2024", event: "50,000+ students enrolled", icon: TrendingUp, color: "from-yellow-500 to-orange-500", bgColor: "bg-yellow-50 dark:bg-yellow-950/20" },
+                  { year: "2020", event: "Crossed 5,000 students", icon: Users, color: "from-orange-500 to-red-500", bgColor: "bg-orange-50 dark:bg-orange-950/20" },
+                  { year: "2023", event: "Partnership with leading hotel chains", icon: Globe, color: "from-indigo-500 to-blue-500", bgColor: "bg-indigo-50 dark:bg-indigo-950/20" },
+                  { year: "2024", event: "10,000+ students enrolled", icon: TrendingUp, color: "from-yellow-500 to-orange-500", bgColor: "bg-yellow-50 dark:bg-yellow-950/20" },
                 ].map((item, i) => (
                   <div 
                     key={i} 
@@ -149,9 +149,9 @@ const About = () => {
               </div>
               <h3 className="text-lg md:text-2xl font-bold text-foreground mb-2 md:mb-4">Our Vision</h3>
               <p className="text-xs md:text-base text-muted-foreground leading-relaxed">
-                To be the world's most accessible and trusted online university, empowering 
-                millions of learners to achieve their dreams through quality education and 
-                innovative learning experiences.
+                To be India's most trusted hotel management college, empowering 
+                students to achieve their dreams in the hotel management industry through quality education, 
+                practical training, and industry partnerships.
               </p>
             </div>
             <div className="bg-card rounded-xl md:rounded-2xl p-4 md:p-8 card-shadow">
@@ -160,9 +160,9 @@ const About = () => {
               </div>
               <h3 className="text-lg md:text-2xl font-bold text-foreground mb-2 md:mb-4">Our Mission</h3>
               <p className="text-xs md:text-base text-muted-foreground leading-relaxed">
-                To provide flexible, affordable, and industry-relevant education that 
-                prepares students for successful careers while fostering innovation, 
-                critical thinking, and lifelong learning.
+                To provide comprehensive, industry-relevant hotel management education that 
+                prepares students for successful careers in hotel management, food production, and bartending while fostering practical skills, 
+                innovation, and professional excellence.
               </p>
             </div>
           </div>
@@ -195,7 +195,7 @@ const About = () => {
       {/* CTA */}
       <section className="py-20 hero-gradient text-primary-foreground">
         <div className="container text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Join EduVerse?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Join Aura College?</h2>
           <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
             Take the first step towards your dream career. Apply now for our January 2026 batch.
           </p>

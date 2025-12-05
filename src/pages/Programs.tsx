@@ -6,7 +6,7 @@ import { Clock, Users, Award, ArrowRight, BookOpen, Briefcase } from "lucide-rea
 const allPrograms = [
   {
     category: "Hotel Management Programs",
-    description: "Comprehensive hospitality and culinary programs",
+    description: "Comprehensive hotel management and culinary programs",
     programs: [
       {
         name: "DHM",
@@ -73,7 +73,7 @@ const Programs = () => {
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">Our Programs</h1>
             <p className="text-xl opacity-90">
-              Comprehensive hotel management and hospitality programs designed to shape your career in the hospitality industry. 
+              Comprehensive hotel management programs designed to shape your career in the hotel management industry. 
               Practical training, industry-relevant curriculum, and placement support included.
             </p>
           </div>

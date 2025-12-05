@@ -2,7 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Award, Shield, Globe, CheckCircle } from "lucide-react";
 
 const recognitions = [
-  { title: "UGC Entitled", desc: "University Grants Commission recognized online degrees", icon: Shield },
+  { title: "UGC Entitled", desc: "University Grants Commission recognized hotel management programs", icon: Shield },
   { title: "NAAC A++", desc: "Highest grade accreditation from NAAC", icon: Award },
   { title: "NIRF Ranked", desc: "Top 10 in NIRF India Rankings", icon: Globe },
   { title: "QS 5 Star", desc: "5-Star rating in QS World Rankings", icon: Award },

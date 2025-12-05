@@ -68,7 +68,7 @@ const Placements = () => {
         <div className="container">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-foreground mb-4">Our Top Recruiters</h2>
-            <p className="text-muted-foreground">500+ companies trust EduVerse graduates</p>
+            <p className="text-muted-foreground">500+ companies trust Aura College graduates</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
             {topRecruiters.map((company, i) => (
@@ -131,7 +131,7 @@ const Placements = () => {
       <section className="py-16 hero-gradient text-primary-foreground">
         <div className="container text-center">
           <h2 className="text-3xl font-bold mb-4">Start Your Career Journey</h2>
-          <p className="text-lg opacity-90 mb-8">Join EduVerse and get access to 500+ top recruiters</p>
+          <p className="text-lg opacity-90 mb-8">Join Aura College and get access to 500+ top hotel management recruiters</p>
           <Link to="/apply">
             <Button variant="white" size="xl">
               Apply Now <ArrowRight className="h-5 w-5" />

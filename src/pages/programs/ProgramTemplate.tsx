@@ -116,7 +116,7 @@ export function ProgramTemplate({
       {/* Key Highlights */}
       <section className="py-16 bg-card">
         <div className="container">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8">Why Choose {name} at EduVerse?</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8">Why Choose {name} at Aura College?</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {highlights.map((highlight, i) => (
               <div key={i} className="flex items-start gap-3">

@@ -9,7 +9,7 @@ const ADHM = () => {
       fee="Contact Us for Details"
       eligibility="12th Pass"
       image="/Advance Diploma in Hotel Management.avif"
-      description="The Advanced Diploma in Hotel Management is an intensive program designed for students who want to pursue leadership roles in the hospitality industry. This comprehensive course covers advanced hotel operations, management principles, and strategic planning."
+      description="The Advanced Diploma in Hotel Management is an intensive program designed for students who want to pursue leadership roles in the hotel management industry. This comprehensive course covers advanced hotel operations, management principles, and strategic planning."
       highlights={[
         "Advanced curriculum for leadership roles",
         "Comprehensive training in all hotel departments",
@@ -19,14 +19,14 @@ const ADHM = () => {
         "State-of-the-art training facilities",
         "Placement support in managerial positions",
         "Networking opportunities with industry leaders",
-        "Global hospitality industry exposure",
+        "Global hotel management industry exposure",
       ]}
       specializations={[
         "Hotel Operations Management",
         "Revenue Management",
         "Event Management",
         "Culinary Management",
-        "Hospitality Marketing",
+        "Hotel Marketing",
       ]}
       curriculum={[
         {
@@ -45,7 +45,7 @@ const ADHM = () => {
           subjects: [
             "Hotel Financial Management",
             "Human Resource Management",
-            "Marketing & Sales in Hospitality",
+            "Marketing & Sales in Hotel Management",
             "Event Planning & Management",
             "Hotel Law & Regulations",
             "Quality Management Systems",
@@ -57,7 +57,7 @@ const ADHM = () => {
             "Strategic Hotel Management",
             "Revenue Management & Pricing",
             "Customer Relationship Management",
-            "Sustainable Hospitality Practices",
+            "Sustainable Hotel Management Practices",
             "Capstone Project",
             "Industry Internship",
           ],
@@ -73,7 +73,7 @@ const ADHM = () => {
         "Operations Manager",
         "Hotel Supervisor",
         "Guest Services Manager",
-        "Hospitality Consultant",
+        "Hotel Management Consultant",
       ]}
     />
   );

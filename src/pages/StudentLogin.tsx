@@ -77,7 +77,7 @@ const StudentLogin = () => {
               </form>
 
               <div className="mt-6 pt-6 border-t border-border text-center">
-                <p className="text-muted-foreground text-sm mb-4">New to EduVerse?</p>
+                <p className="text-muted-foreground text-sm mb-4">New to Aura College?</p>
                 <Link to="/apply">
                   <Button variant="outline" className="w-full">Apply for Admission</Button>
                 </Link>

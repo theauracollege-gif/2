@@ -9,12 +9,12 @@ const DHM = () => {
       fee="Contact Us for Details"
       eligibility="10th Pass"
       image="/Diploma in Hotel Management.avif"
-      description="Our Diploma in Hotel Management program provides comprehensive training in hotel operations, front office management, housekeeping, and food & beverage service. Gain practical skills and industry knowledge to start your career in the hospitality sector."
+      description="Our Diploma in Hotel Management program provides comprehensive training in hotel operations, front office management, housekeeping, and food & beverage service. Gain practical skills and industry knowledge to start your career in the hotel management sector."
       highlights={[
-        "Industry-relevant curriculum designed by hospitality experts",
+        "Industry-relevant curriculum designed by hotel management experts",
         "Practical training with hands-on experience",
         "Placement assistance in top hotels and resorts",
-        "Experienced faculty from hospitality industry",
+        "Experienced faculty from hotel management industry",
         "Modern facilities and training equipment",
         "Internship opportunities in reputed hotels",
         "Certificate recognized by industry",
@@ -31,7 +31,7 @@ const DHM = () => {
         {
           semester: "Module 1: Foundation",
           subjects: [
-            "Introduction to Hospitality Industry",
+            "Introduction to Hotel Management Industry",
             "Hotel Organization & Structure",
             "Communication Skills",
             "Customer Service Excellence",
@@ -52,7 +52,7 @@ const DHM = () => {
           semester: "Module 3: Advanced Skills",
           subjects: [
             "Event Management",
-            "Sales & Marketing in Hospitality",
+            "Sales & Marketing in Hotel Management",
             "Human Resource Management",
             "Safety & Security in Hotels",
             "Internship Project",

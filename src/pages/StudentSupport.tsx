@@ -5,7 +5,7 @@ import { Phone, Mail, MessageCircle, Clock, FileQuestion, BookOpen } from "lucid
 
 const supportOptions = [
   { icon: Phone, title: "Phone Support", desc: "1800-123-456 (Toll Free)", subtitle: "Mon-Sat, 9AM-8PM" },
-  { icon: Mail, title: "Email Support", desc: "support@eduverse.edu", subtitle: "Response within 24 hours" },
+  { icon: Mail, title: "Email Support", desc: "support@auracollege.edu", subtitle: "Response within 24 hours" },
   { icon: MessageCircle, title: "Live Chat", desc: "Chat with our team", subtitle: "Available 24/7" },
 ];
 

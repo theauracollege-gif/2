@@ -1,13 +1,21 @@
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import { cn } from "@/lib/utils";
+
 const partners = [
-  "Google", "Microsoft", "Amazon", "IBM", "Infosys", 
-  "TCS", "Wipro", "Accenture", "Deloitte", "KPMG"
+  "Taj Hotels", "Marriott", "ITC Hotels", "Oberoi", "Hyatt", 
+  "Hilton", "Radisson", "Leela", "Shangri-La", "JW Marriott"
 ];
 
 export function PartnersSection() {
+  const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
+
   return (
-    <section className="py-16 bg-card border-y border-border">
+    <section ref={ref} className="py-16 bg-card border-y border-border">
       <div className="container">
-        <div className="text-center mb-10">
+        <div className={cn(
+          "text-center mb-10 transition-all duration-700",
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        )}>
           <h2 className="text-2xl font-semibold text-foreground mb-2">
             Our Recruiting Partners
           </h2>

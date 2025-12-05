@@ -20,8 +20,8 @@ const Careers = () => (
       ></div>
       <div className="absolute inset-0 bg-black/60"></div>
       <div className="container relative z-10">
-        <h1 className="text-4xl md:text-5xl font-bold mb-6">Careers at EduVerse</h1>
-        <p className="text-xl opacity-90">Join our mission to transform education</p>
+        <h1 className="text-4xl md:text-5xl font-bold mb-6">Careers at Aura College</h1>
+        <p className="text-xl opacity-90">Join our mission to transform hotel management education</p>
       </div>
     </section>
     <section className="py-16 bg-background">

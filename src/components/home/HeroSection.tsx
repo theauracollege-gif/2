@@ -55,7 +55,7 @@ export function HeroSection() {
               <div className="space-y-1">
                 <div className="text-2xl md:text-3xl font-semibold text-white">10K+</div>
                 <div className="text-[11px] md:text-xs text-white/70 uppercase tracking-wide">
-                  Hospitality alumni
+                  Hotel Management alumni
                 </div>
               </div>
               <div className="space-y-1">

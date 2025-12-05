@@ -58,8 +58,8 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-secondary-foreground/80 text-sm leading-relaxed">
-              Empowering students worldwide with quality online education. 
-              UGC-entitled degrees with industry-relevant curriculum.
+              Empowering students with quality hotel management education. 
+              UGC-entitled programs in Hotel Management, Food Production, and Bartending with industry-relevant curriculum and practical training.
             </p>
             <div className="flex gap-3">
               {socials.map((social) => (
