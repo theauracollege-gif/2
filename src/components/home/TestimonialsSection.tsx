@@ -70,7 +70,7 @@ export function TestimonialsSection() {
                     
                     <div className="flex gap-1 mb-4">
                       {[...Array(testimonial.rating)].map((_, i) => (
-                        <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+                        <Star key={i} className="h-5 w-5 fill-red-500 text-red-500" />
                       ))}
                     </div>
                     

@@ -38,7 +38,7 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50">
       <nav
         className={cn(
-          "transition-all duration-300 bg-blue-600",
+          "transition-all duration-300 bg-red-600",
           scrolled && "shadow-md"
         )}
       >
@@ -261,7 +261,7 @@ export function Header() {
 
                   {/* Address */}
                   <div className="flex items-start gap-3 text-gray-700">
-                    <MapPin className="h-5 w-5 text-yellow-600 mt-0.5 flex-shrink-0" />
+                    <MapPin className="h-5 w-5 text-red-600 mt-0.5 flex-shrink-0" />
                     <div className="text-sm">
                       <div>HNO:6-5-93, Machili Bazar, Near Bustand</div>
                       <div>Opp. Birthright by Rainbow Hospital</div>

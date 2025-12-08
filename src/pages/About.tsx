@@ -104,12 +104,12 @@ const About = () => {
   const ctaRef = useScrollAnimation({ threshold: 0.2 });
 
   const milestones = [
-    { year: "2010", event: "Aura College founded with 5 programs", icon: Rocket, color: "from-blue-500 to-cyan-500", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
-    { year: "2015", event: "UGC entitled status received", icon: Award, color: "from-purple-500 to-pink-500", bgColor: "bg-purple-50 dark:bg-purple-950/20" },
-    { year: "2018", event: "NAAC A++ accreditation achieved", icon: Building2, color: "from-green-500 to-emerald-500", bgColor: "bg-green-50 dark:bg-green-950/20" },
-    { year: "2020", event: "Crossed 5,000 students", icon: Users, color: "from-orange-500 to-red-500", bgColor: "bg-orange-50 dark:bg-orange-950/20" },
-    { year: "2023", event: "Partnership with leading hotel chains", icon: Globe, color: "from-indigo-500 to-blue-500", bgColor: "bg-indigo-50 dark:bg-indigo-950/20" },
-    { year: "2024", event: "10,000+ students enrolled", icon: TrendingUp, color: "from-yellow-500 to-orange-500", bgColor: "bg-yellow-50 dark:bg-yellow-950/20" },
+    { year: "2010", event: "Aura College founded with 5 programs", icon: Rocket, color: "from-red-500 to-red-600", bgColor: "bg-red-50 dark:bg-red-950/20" },
+    { year: "2015", event: "UGC entitled status received", icon: Award, color: "from-red-600 to-red-700", bgColor: "bg-red-50 dark:bg-red-950/20" },
+    { year: "2018", event: "NAAC A++ accreditation achieved", icon: Building2, color: "from-red-500 to-red-600", bgColor: "bg-red-50 dark:bg-red-950/20" },
+    { year: "2020", event: "Crossed 5,000 students", icon: Users, color: "from-red-600 to-red-700", bgColor: "bg-red-50 dark:bg-red-950/20" },
+    { year: "2023", event: "Partnership with leading hotel chains", icon: Globe, color: "from-red-500 to-red-600", bgColor: "bg-red-50 dark:bg-red-950/20" },
+    { year: "2024", event: "10,000+ students enrolled", icon: TrendingUp, color: "from-red-600 to-red-700", bgColor: "bg-red-50 dark:bg-red-950/20" },
   ];
 
   return (

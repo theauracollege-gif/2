@@ -95,7 +95,7 @@ export default {
         shimmer: "shimmer 2s infinite",
       },
       backgroundImage: {
-        "hero-pattern": "linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(222, 84%, 40%) 100%)",
+        "hero-pattern": "linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(0, 84%, 40%) 100%)",
         "card-gradient": "linear-gradient(180deg, hsl(var(--card)) 0%, hsl(var(--muted)) 100%)",
       },
     },

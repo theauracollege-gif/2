@@ -8,28 +8,28 @@ const rankings = [
     rank: "#1",
     title: "Hotel Management Institute",
     org: "National Hotel School Rankings 2025",
-    color: "from-sky-400 to-blue-600",
+    color: "from-red-400 to-red-600",
   },
   {
     icon: Star,
     rank: "5★",
     title: "Student Experience",
     org: "Learner Satisfaction Score",
-    color: "from-sky-400 to-blue-500",
+    color: "from-red-500 to-red-600",
   },
   {
     icon: Award,
     rank: "A++",
     title: "NAAC Accreditation",
     org: "National Assessment & Accreditation Council",
-    color: "from-emerald-400 to-emerald-600",
+    color: "from-red-500 to-red-700",
   },
   {
     icon: Medal,
     rank: "Top 10",
     title: "Placement Outcomes",
     org: "Hotel Management & Tourism Category",
-    color: "from-violet-400 to-indigo-600",
+    color: "from-red-600 to-red-800",
   },
 ];
 
