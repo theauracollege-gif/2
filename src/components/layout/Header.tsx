@@ -38,21 +38,21 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50">
       <nav
         className={cn(
-          "transition-all duration-300 bg-red-600",
+          "transition-all duration-300 bg-white",
           scrolled && "shadow-md"
         )}
       >
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-14">
+          <div className="flex items-center justify-between h-14 md:h-16">
             {/* Logo */}
             <Link
               to="/"
-              className="flex items-center text-white hover:opacity-80 transition-opacity"
+              className="flex items-center hover:opacity-80 transition-opacity"
             >
               <img
-                src="/aura-logo.png"
+                src="/logo.png"
                 alt="Aura College logo"
-                className="h-14 w-auto object-contain transform scale-150 origin-left"
+                className="h-12 w-auto md:h-14 object-contain max-w-[180px] md:max-w-[240px]"
               />
             </Link>
 
@@ -68,15 +68,15 @@ export function Header() {
                   <Link
                     to={link.path}
                     className={cn(
-                      "text-sm font-normal transition-colors relative text-white",
+                      "text-sm font-normal transition-colors relative text-gray-800",
                       location.pathname === link.path
-                        ? "text-white"
-                        : "text-white/80 hover:text-white"
+                        ? "text-red-600"
+                        : "text-gray-700 hover:text-red-600"
                     )}
                   >
                     {link.name}
                     {location.pathname === link.path && (
-                      <span className="absolute -bottom-1 left-0 right-0 h-[1px] bg-white" />
+                      <span className="absolute -bottom-1 left-0 right-0 h-[1px] bg-red-600" />
                     )}
                     {link.hasDropdown && (
                       <ChevronDown className="inline-block ml-1 h-3 w-3" />
@@ -120,7 +120,7 @@ export function Header() {
             <div className="hidden md:block">
               <Link
                 to="/apply"
-                className="text-sm font-normal text-white/90 hover:text-white transition-colors"
+                className="text-sm font-normal text-white bg-red-600 hover:bg-red-700 px-4 py-2 rounded-md transition-colors"
               >
                 Apply
               </Link>
@@ -128,7 +128,7 @@ export function Header() {
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden p-2 -mr-2 text-white/80 hover:text-white transition-colors"
+              className="md:hidden p-2 -mr-2 text-gray-700 hover:text-gray-900 transition-colors"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
             >
@@ -139,7 +139,7 @@ export function Header() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden fixed inset-0 top-14 bg-white z-50 overflow-y-auto">
+          <div className="md:hidden fixed inset-0 top-14 md:top-16 bg-white z-50 overflow-y-auto">
             <div className="relative min-h-full">
               {/* Close Button */}
               <button

@@ -47,7 +47,7 @@ export function Footer() {
             <Link to="/" className="flex items-center gap-3">
               <div className="h-16 w-16 rounded-full bg-secondary-foreground/5 flex items-center justify-center overflow-hidden">
                 <img
-                  src="/aura-logo.png"
+                  src="/logo.png"
                   alt="Aura College logo"
                   className="h-14 w-14 max-h-full max-w-full object-contain"
                 />
