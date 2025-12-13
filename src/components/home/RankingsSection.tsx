@@ -8,28 +8,28 @@ const rankings = [
     rank: "#1",
     title: "Hotel Management Institute",
     org: "National Hotel School Rankings 2025",
-    color: "from-red-400 to-red-600",
+    color: "from-sky-400 to-blue-600",
   },
   {
     icon: Star,
     rank: "5★",
     title: "Student Experience",
     org: "Learner Satisfaction Score",
-    color: "from-red-500 to-red-600",
+    color: "from-sky-400 to-blue-500",
   },
   {
     icon: Award,
     rank: "A++",
     title: "NAAC Accreditation",
     org: "National Assessment & Accreditation Council",
-    color: "from-red-500 to-red-700",
+    color: "from-emerald-400 to-emerald-600",
   },
   {
     icon: Medal,
     rank: "Top 10",
     title: "Placement Outcomes",
     org: "Hotel Management & Tourism Category",
-    color: "from-red-600 to-red-800",
+    color: "from-violet-400 to-indigo-600",
   },
 ];
 
@@ -45,17 +45,19 @@ function RankingCard({ item, index }: RankingCardProps) {
     <div
       ref={ref}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-border/70 bg-card/80 p-5 md:p-6 text-center shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg",
+        "group relative overflow-hidden rounded-2xl border border-border/30 p-5 md:p-6 text-center shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-xl",
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       )}
       style={{ transitionDelay: `${index * 100}ms` }}
     >
-      <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <div className={`absolute inset-x-6 -top-12 h-24 rounded-full bg-gradient-to-r ${item.color} blur-3xl`} />
-      </div>
+      {/* Gradient Background - Always Visible */}
+      <div className="absolute inset-0 bg-gradient-to-b from-blue-50 via-blue-50/50 to-white"></div>
+      
+      {/* Subtle Glow Effect */}
+      <div className={`absolute inset-0 bg-gradient-to-r ${item.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
 
-      <div className="relative mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-background to-muted shadow-sm group-hover:shadow-md">
-        <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${item.color} text-white`}>
+      <div className="relative mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/80 shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-300">
+        <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${item.color} text-white shadow-md`}>
           <item.icon className="h-5 w-5" />
         </div>
       </div>
@@ -77,8 +79,21 @@ export function RankingsSection() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
 
   return (
-    <section ref={ref} className="py-20 bg-muted/40">
-      <div className="container">
+    <section 
+      ref={ref} 
+      className="py-20 relative overflow-hidden"
+      style={{
+        backgroundImage: 'url("/rankings-background.jpeg")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed'
+      }}
+    >
+      {/* Overlay for better text readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-white/50 to-white/60 z-0"></div>
+
+      <div className="container relative z-10">
         <div className={cn(
           "text-center mb-12 transition-all duration-700",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -98,7 +113,16 @@ export function RankingsSection() {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {rankings.map((item, index) => (
-            <RankingCard key={index} item={item} index={index} />
+            <div
+              key={index}
+              className={cn(
+                "transition-all duration-700",
+                isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-12 scale-95"
+              )}
+              style={{ transitionDelay: `${index * 120}ms` }}
+            >
+              <RankingCard item={item} index={index} />
+            </div>
           ))}
         </div>
       </div>

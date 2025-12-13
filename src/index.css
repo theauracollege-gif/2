@@ -7,24 +7,24 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 0 84% 20%;
+    --foreground: 217 33% 20%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 84% 20%;
+    --card-foreground: 217 33% 20%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 84% 20%;
+    --popover-foreground: 217 33% 20%;
 
-    --primary: 0 84% 50%;
+    --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 96%;
-    --secondary-foreground: 0 84% 20%;
+    --secondary-foreground: 217 33% 20%;
 
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 45%;
 
-    --accent: 0 84% 50%;
+    --accent: 217 91% 60%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -32,63 +32,63 @@
 
     --border: 0 0% 90%;
     --input: 0 0% 90%;
-    --ring: 0 84% 50%;
+    --ring: 217 91% 60%;
 
     --radius: 0.25rem;
 
-    /* Custom Theme - Red and White */
-    --hero-gradient: linear-gradient(135deg, hsl(0, 84%, 50%) 0%, hsl(0, 84%, 40%) 100%);
-    --card-shadow: 0 4px 20px -4px hsl(0 84% 20% / 0.08);
-    --card-shadow-hover: 0 12px 40px -8px hsl(0 84% 50% / 0.22);
-    --text-gradient: linear-gradient(135deg, hsl(0, 84%, 50%), hsl(0, 84%, 40%));
+    /* Custom Theme - Blue and White */
+    --hero-gradient: linear-gradient(135deg, hsl(217, 91%, 60%) 0%, hsl(217, 91%, 50%) 100%);
+    --card-shadow: 0 4px 20px -4px hsl(217 33% 20% / 0.08);
+    --card-shadow-hover: 0 12px 40px -8px hsl(217 91% 60% / 0.22);
+    --text-gradient: linear-gradient(135deg, hsl(217, 91%, 60%), hsl(217, 91%, 50%));
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 0 84% 20%;
-    --sidebar-primary: 0 84% 50%;
+    --sidebar-foreground: 217 33% 20%;
+    --sidebar-primary: 217 91% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 0% 96%;
-    --sidebar-accent-foreground: 0 84% 20%;
+    --sidebar-accent-foreground: 217 33% 20%;
     --sidebar-border: 0 0% 90%;
-    --sidebar-ring: 0 84% 50%;
+    --sidebar-ring: 217 91% 60%;
   }
 
   .dark {
-    --background: 0 0% 10%;
+    --background: 217 33% 10%;
     --foreground: 0 0% 98%;
 
-    --card: 0 0% 12%;
+    --card: 217 33% 12%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 12%;
+    --popover: 217 33% 12%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 0 84% 55%;
+    --primary: 217 91% 65%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 20%;
+    --secondary: 217 33% 20%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 18%;
+    --muted: 217 33% 18%;
     --muted-foreground: 0 0% 65%;
 
-    --accent: 0 84% 55%;
+    --accent: 217 91% 65%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 24%;
-    --input: 0 0% 24%;
-    --ring: 0 84% 55%;
+    --border: 217 33% 24%;
+    --input: 217 33% 24%;
+    --ring: 217 91% 65%;
 
-    --sidebar-background: 0 0% 10%;
+    --sidebar-background: 217 33% 10%;
     --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 0 84% 55%;
+    --sidebar-primary: 217 91% 65%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 18%;
+    --sidebar-accent: 217 33% 18%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 0 84% 55%;
+    --sidebar-border: 217 33% 20%;
+    --sidebar-ring: 217 91% 65%;
   }
 }
 
@@ -186,6 +186,26 @@
   .animate-scale-in {
     animation: scaleIn 0.3s ease-out;
   }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .animate-fade-in-scale {
+    animation: fadeInScale 0.6s ease-out;
+  }
+
+  .animate-zoom-in {
+    animation: zoomIn 0.5s ease-out;
+  }
 }
 
 @keyframes float {
@@ -232,6 +252,61 @@
   from {
     opacity: 0;
     transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
   }
   to {
     opacity: 1;

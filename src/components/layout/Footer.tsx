@@ -38,9 +38,20 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="bg-secondary text-secondary-foreground">
+    <footer className="relative bg-secondary text-white overflow-hidden">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-100"
+        style={{
+          backgroundImage: 'url("/footer-background.jpeg")'
+        }}
+      >
+        {/* Overlay for better text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
+      </div>
+
       {/* Main Footer */}
-      <div className="container py-16">
+      <div className="container py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="space-y-6">
@@ -54,10 +65,10 @@ export function Footer() {
               </div>
               <div className="flex flex-col">
                 <span className="text-2xl font-bold text-primary">Aura College</span>
-                <span className="text-xs text-secondary-foreground/70">College of Hotel Management</span>
+                <span className="text-xs text-white/70">College of Hotel Management</span>
               </div>
             </Link>
-            <p className="text-secondary-foreground/80 text-sm leading-relaxed">
+            <p className="text-white/80 text-sm leading-relaxed">
               Empowering students with quality hotel management education. 
               UGC-entitled programs in Hotel Management, Food Production, and Bartending with industry-relevant curriculum and practical training.
             </p>
@@ -77,13 +88,13 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-semibold text-lg mb-6">Quick Links</h4>
+            <h4 className="font-semibold text-lg mb-6 text-white">Quick Links</h4>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="text-secondary-foreground/80 hover:text-primary transition-colors text-sm"
+                    className="text-white/80 hover:text-primary transition-colors text-sm"
                   >
                     {link.name}
                   </Link>
@@ -94,13 +105,13 @@ export function Footer() {
 
           {/* Programs */}
           <div>
-            <h4 className="font-semibold text-lg mb-6">Programs</h4>
+            <h4 className="font-semibold text-lg mb-6 text-white">Programs</h4>
             <ul className="space-y-3">
               {programs.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="text-secondary-foreground/80 hover:text-primary transition-colors text-sm"
+                    className="text-white/80 hover:text-primary transition-colors text-sm"
                   >
                     {link.name}
                   </Link>
@@ -111,11 +122,11 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-semibold text-lg mb-6">Contact Us</h4>
+            <h4 className="font-semibold text-lg mb-6 text-white">Contact Us</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                <span className="text-secondary-foreground/80 text-sm">
+                <span className="text-white/80 text-sm">
                   HNO:6-5-93, Machili Bazar, Near Bustand,
                   Hanumakonda City, Opp. Birthright by Rainbow Hospital,
                   Postal Code: 506011
@@ -123,7 +134,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-primary shrink-0" />
-                <div className="flex flex-col text-secondary-foreground/80 text-sm">
+                <div className="flex flex-col text-white/80 text-sm">
                   <a href="tel:+917981844032" className="hover:text-primary">
                     +91 79818 44032 (College Director - Anuganti Mahesh Goud)
                   </a>
@@ -134,7 +145,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-primary shrink-0" />
-                <span className="text-secondary-foreground/80 text-sm">
+                <span className="text-white/80 text-sm">
                   Email: N/A
                 </span>
               </li>
@@ -144,19 +155,19 @@ export function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-secondary-foreground/10">
+      <div className="border-t border-white/10 relative z-10">
         <div className="container py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-secondary-foreground/60 text-sm text-center md:text-left">
+          <p className="text-white/60 text-sm text-center md:text-left">
             © 2024 Aura College of Hotel Management. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-sm">
-            <Link to="/privacy-policy" className="text-secondary-foreground/60 hover:text-primary">
+            <Link to="/privacy-policy" className="text-white/60 hover:text-primary">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="text-secondary-foreground/60 hover:text-primary">
+            <Link to="/terms" className="text-white/60 hover:text-primary">
               Terms of Service
             </Link>
-            <Link to="/refund-policy" className="text-secondary-foreground/60 hover:text-primary">
+            <Link to="/refund-policy" className="text-white/60 hover:text-primary">
               Refund Policy
             </Link>
           </div>

@@ -1,15 +1,15 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Users, Award, Globe, Target, Eye, Heart, ArrowRight, CheckCircle, Sparkles, Building2, TrendingUp, Rocket } from "lucide-react";
+import { Users, Award, Globe, Target, Eye, Heart, ArrowRight, CheckCircle, Sparkles, Building2, TrendingUp, Rocket, Phone, Calendar } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
 
 const stats = [
-  { value: "10,000+", label: "Students Enrolled" },
-  { value: "5+", label: "Programs Offered" },
-  { value: "50+", label: "Expert Faculty" },
-  { value: "95%", label: "Placement Rate" },
+  { value: "5+", label: "Students Enrolled", icon: Users, color: "from-blue-500 to-blue-600" },
+  { value: "50+", label: "Programs Offered", icon: Award, color: "from-blue-600 to-blue-700" },
+  { value: "95%", label: "Expert Faculty", icon: Sparkles, color: "from-blue-500 to-blue-600" },
+  { value: "95%", label: "Placement Rate", icon: Target, color: "from-blue-600 to-blue-700" },
 ];
 
 const values = [
@@ -26,13 +26,30 @@ function StatCard({ stat, index }: { stat: typeof stats[0]; index: number }) {
     <div 
       ref={ref}
       className={cn(
-        "text-center transition-all duration-700",
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        "group relative overflow-hidden rounded-2xl border border-border/30 bg-gradient-to-b from-blue-50 via-blue-50/50 to-white p-6 md:p-8 text-center shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-2",
+        isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-12 scale-95"
       )}
       style={{ transitionDelay: `${index * 100}ms` }}
     >
-      <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{stat.value}</div>
-      <div className="text-muted-foreground">{stat.label}</div>
+      {/* Subtle Glow Effect on Hover */}
+      <div className={`absolute inset-0 bg-gradient-to-r ${stat.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
+      
+      {/* Icon */}
+      <div className="relative mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/80 shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-300">
+        <div className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${stat.color} text-white shadow-md`}>
+          <stat.icon className="h-6 w-6" />
+        </div>
+      </div>
+
+      {/* Value */}
+      <div className="relative mb-2 text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+        {stat.value}
+      </div>
+      
+      {/* Label */}
+      <div className="relative text-sm md:text-base font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
+        {stat.label}
+      </div>
     </div>
   );
 }
@@ -104,12 +121,12 @@ const About = () => {
   const ctaRef = useScrollAnimation({ threshold: 0.2 });
 
   const milestones = [
-    { year: "2010", event: "Aura College founded with 5 programs", icon: Rocket, color: "from-red-500 to-red-600", bgColor: "bg-red-50 dark:bg-red-950/20" },
-    { year: "2015", event: "UGC entitled status received", icon: Award, color: "from-red-600 to-red-700", bgColor: "bg-red-50 dark:bg-red-950/20" },
-    { year: "2018", event: "NAAC A++ accreditation achieved", icon: Building2, color: "from-red-500 to-red-600", bgColor: "bg-red-50 dark:bg-red-950/20" },
-    { year: "2020", event: "Crossed 5,000 students", icon: Users, color: "from-red-600 to-red-700", bgColor: "bg-red-50 dark:bg-red-950/20" },
-    { year: "2023", event: "Partnership with leading hotel chains", icon: Globe, color: "from-red-500 to-red-600", bgColor: "bg-red-50 dark:bg-red-950/20" },
-    { year: "2024", event: "10,000+ students enrolled", icon: TrendingUp, color: "from-red-600 to-red-700", bgColor: "bg-red-50 dark:bg-red-950/20" },
+    { year: "2010", event: "Aura College founded with 5 programs", icon: Rocket, color: "from-blue-500 to-blue-600", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
+    { year: "2015", event: "UGC entitled status received", icon: Award, color: "from-blue-600 to-blue-700", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
+    { year: "2018", event: "NAAC A++ accreditation achieved", icon: Building2, color: "from-blue-500 to-blue-600", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
+    { year: "2020", event: "Crossed 5,000 students", icon: Users, color: "from-blue-600 to-blue-700", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
+    { year: "2023", event: "Partnership with leading hotel chains", icon: Globe, color: "from-blue-500 to-blue-600", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
+    { year: "2024", event: "10,000+ students enrolled", icon: TrendingUp, color: "from-blue-600 to-blue-700", bgColor: "bg-blue-50 dark:bg-blue-950/20" },
   ];
 
   return (
@@ -135,9 +152,27 @@ const About = () => {
       </section>
 
       {/* Stats */}
-      <section className="py-16 bg-card">
-        <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <section className="py-16 md:py-20 relative overflow-hidden bg-gradient-to-b from-white to-blue-50/30">
+        {/* Decorative Background Elements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100/20 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div className="container relative z-10">
+          <div className="text-center mb-12">
+            <span className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-4">
+              Our Achievements
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
+              Numbers That <span className="bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">Speak</span>
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Trusted by thousands of students and recognized by leading accreditation bodies
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {stats.map((stat, i) => (
               <StatCard key={i} stat={stat} index={i} />
             ))}
@@ -263,21 +298,70 @@ const About = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-20 hero-gradient text-primary-foreground">
-        <div className="container text-center">
+      <section className="py-8 md:py-10 relative overflow-hidden">
+        {/* Enhanced Gradient Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-blue-600 to-blue-700"></div>
+        
+        {/* Animated Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/30 via-primary/30 to-blue-600/30"></div>
+        
+        {/* Pattern Overlay */}
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.08%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-40" />
+        
+        {/* Decorative Orbs */}
+        <div className="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-300/20 rounded-full blur-3xl"></div>
+
+        <div className="container relative z-10 text-center">
           <div ref={ctaRef.ref} className={cn(
-            "transition-all duration-700",
+            "max-w-3xl mx-auto text-primary-foreground transition-all duration-700",
             ctaRef.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           )}>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Join Aura College?</h2>
-            <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold mb-3 border border-white/30">
+              <Sparkles className="h-3 w-3" />
+              <span>Join Thousands of Students</span>
+            </div>
+            
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 leading-tight">
+              Ready to Join Aura College?
+            </h2>
+            
+            <p className="text-sm md:text-base opacity-95 mb-4 max-w-2xl mx-auto">
               Take the first step towards your dream career. Apply now for our January 2026 batch.
             </p>
-            <Link to="/apply">
-              <Button variant="white" size="xl">
-                Apply Now <ArrowRight className="h-5 w-5" />
-              </Button>
-            </Link>
+            
+            <div className="flex flex-col sm:flex-row gap-3 justify-center mb-4">
+              <Link to="/apply">
+                <Button 
+                  variant="white" 
+                  size="xl" 
+                  className="group w-full sm:w-auto bg-white text-primary hover:bg-white/90 shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 font-semibold px-8 py-6"
+                >
+                  Apply Now 
+                  <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
+              <Link to="/contact">
+                <Button 
+                  variant="heroOutline" 
+                  size="xl" 
+                  className="w-full sm:w-auto border-2 border-white/50 hover:border-white hover:bg-white/10 backdrop-blur-sm hover:scale-105 transition-all duration-300 font-semibold px-8 py-6"
+                >
+                  <Phone className="h-5 w-5 mr-2" /> Talk to Counselor
+                </Button>
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 text-xs md:text-sm">
+              <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/20">
+                <Calendar className="h-4 w-4" />
+                <span className="font-medium">Next Batch: January 2026</span>
+              </div>
+              <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/20">
+                <span className="font-semibold">20% Early Bird Scholarship</span>
+                <span>Available</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

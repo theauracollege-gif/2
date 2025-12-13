@@ -50,8 +50,12 @@ export function FeaturesSection() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
 
   return (
-    <section ref={ref} className="py-20 bg-muted/50">
-      <div className="container">
+    <section ref={ref} className="py-20 relative overflow-hidden bg-gradient-to-b from-white to-blue-50/30">
+      {/* Subtle Background Elements */}
+      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-blue-50/40 to-transparent"></div>
+      <div className="absolute bottom-0 left-0 w-1/3 h-full bg-gradient-to-r from-primary/5 to-transparent"></div>
+
+      <div className="container relative z-10">
         <div className={cn(
           "text-center mb-14 transition-all duration-700",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -69,13 +73,21 @@ export function FeaturesSection() {
 
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {features.map((feature, index) => (
-            <FeatureCard
+            <div
               key={index}
-              icon={feature.icon}
-              title={feature.title}
-              description={feature.description}
-              index={index}
-            />
+              className={cn(
+                "transition-all duration-700",
+                isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-12 scale-95"
+              )}
+              style={{ transitionDelay: `${index * 80}ms` }}
+            >
+              <FeatureCard
+                icon={feature.icon}
+                title={feature.title}
+                description={feature.description}
+                index={index}
+              />
+            </div>
           ))}
         </div>
       </div>
