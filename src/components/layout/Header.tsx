@@ -48,6 +48,15 @@ export function Header() {
           backgroundRepeat: 'no-repeat'
         }}
       >
+        {/* Preload background image */}
+        <img 
+          src="/header-background.jpeg" 
+          alt="" 
+          className="sr-only" 
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+        />
         {/* Overlay for better text readability */}
         <div className={cn(
           "absolute inset-0 transition-all duration-300",
@@ -64,7 +73,11 @@ export function Header() {
               <img
                 src="/logo.png"
                 alt="Aura College logo"
-                className="h-11 w-auto md:h-[52px] object-contain max-w-[160px] md:max-w-[220px]"
+                className="h-12 w-auto md:h-14 object-contain max-w-[192px] md:max-w-[264px] transform scale-[1.3] origin-left"
+                width="220"
+                height="56"
+                fetchPriority="high"
+                decoding="async"
               />
             </Link>
 

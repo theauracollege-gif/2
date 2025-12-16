@@ -4,6 +4,19 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Image loading optimizations */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Optimize background images */
+[style*="backgroundImage"] {
+  will-change: background-image;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

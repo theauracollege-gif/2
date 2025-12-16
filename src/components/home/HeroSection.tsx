@@ -26,12 +26,12 @@ export function HeroSection() {
 
   const images = [
     {
-      src: "/hero-image-1.jpg",
-      alt: "The Aura College of Hotel Management",
+      src: "/hero-2.jpg",
+      alt: "The Aura College of Hotel Management admissions",
     },
     {
-      src: "/hero-image-2.png",
-      alt: "The Aura College of Hotel Management Admissions",
+      src: "/hero-3.jpg",
+      alt: "The Aura College of Hotel Management students and facilities",
     },
   ];
 
@@ -56,6 +56,10 @@ export function HeroSection() {
                     alt={image.alt}
                     className="w-full h-auto block"
                     loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : "auto"}
+                    decoding="async"
+                    width="1920"
+                    height="1080"
                   />
                 </div>
                 {/* Desktop: Use background with full fill */}
@@ -73,6 +77,10 @@ export function HeroSection() {
                     alt={image.alt}
                     className="sr-only"
                     loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : "auto"}
+                    decoding="async"
+                    width="1920"
+                    height="1080"
                   />
                 </div>
               </CarouselItem>

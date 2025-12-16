@@ -101,6 +101,15 @@ const Programs = () => {
                       backgroundRepeat: 'no-repeat',
                     }}
                   >
+                    {/* Preload background image */}
+                    <img 
+                      src={program.image} 
+                      alt="" 
+                      className="sr-only" 
+                      loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80 z-0"></div>
                     <div className="relative z-10 p-6 h-full flex flex-col">
                       <div className="flex items-start justify-between mb-4">

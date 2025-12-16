@@ -46,6 +46,15 @@ export function Footer() {
           backgroundImage: 'url("/footer-background.jpeg")'
         }}
       >
+        {/* Preload background image */}
+        <img 
+          src="/footer-background.jpeg" 
+          alt="" 
+          className="sr-only" 
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
+        />
         {/* Overlay for better text readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
       </div>
@@ -56,11 +65,15 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-6">
             <Link to="/" className="flex items-center gap-3">
-              <div className="h-16 w-16 rounded-full bg-secondary-foreground/5 flex items-center justify-center overflow-hidden">
+              <div className="h-[83px] w-[83px] rounded-full bg-secondary-foreground/5 flex items-center justify-center overflow-hidden">
                 <img
                   src="/logo.png"
                   alt="Aura College logo"
-                  className="h-14 w-14 max-h-full max-w-full object-contain"
+                  className="h-[83px] w-[83px] max-h-full max-w-full object-contain"
+                  width="83"
+                  height="83"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="flex flex-col">

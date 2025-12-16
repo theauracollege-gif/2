@@ -11,8 +11,16 @@ import {
 } from "@/components/ui/carousel";
 
 const partners = [
-  "Taj Hotels", "Marriott", "ITC Hotels", "Oberoi", "Hyatt", 
-  "Hilton", "Radisson", "Leela", "Shangri-La", "JW Marriott"
+  { name: "Taj Hotels", image: "/partner-taj.png" },
+  { name: "Marriott", image: "/partner-marriott.png" },
+  { name: "ITC Hotels", image: "/partner-itc-hotels.jpg" },
+  { name: "Oberoi", image: "/partner-oberoi.jpg" },
+  { name: "Hyatt", image: "/partner-hyatt.png" },
+  { name: "Hilton", image: "/partner-hilton.png" },
+  { name: "Radisson", image: "/partner-radisson.png" },
+  { name: "Leela", image: "/partner-leela.jpg" },
+  { name: "Shangri-La", image: "/partner-shangri-la.png" },
+  { name: "JW Marriott", image: "/partner-jw-marriott.png" },
 ];
 
 export function PartnersSection() {
@@ -48,7 +56,7 @@ export function PartnersSection() {
           <p className="text-muted-foreground">500+ companies hire our graduates</p>
         </div>
         
-        <div className="relative max-w-6xl mx-auto">
+        <div className="relative max-w-4xl mx-auto">
           <Carousel
             setApi={setApi}
             opts={{
@@ -57,19 +65,26 @@ export function PartnersSection() {
             }}
             className="w-full"
           >
-            <CarouselContent className="-ml-2 md:-ml-4">
+            <CarouselContent className="ml-0">
               {partners.map((partner, index) => (
-                <CarouselItem key={index} className="pl-2 md:pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5">
-                  <div 
+                <CarouselItem key={index} className="pl-0 basis-1/3">
+                  <div
                     className={cn(
-                      "flex items-center justify-center h-24 md:h-28 rounded-xl border border-border/30 bg-gradient-to-b from-blue-50 via-blue-50/50 to-white shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105 group",
+                      "flex items-center justify-center py-3 md:py-4",
+                      "transition-all duration-300 hover:scale-105 group",
                       isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                     )}
                     style={{ transitionDelay: `${index * 100}ms` }}
                   >
-                    <span className="text-lg md:text-xl font-bold text-muted-foreground/60 group-hover:text-primary transition-colors text-center px-4">
-                      {partner}
-                    </span>
+                    <div className="h-20 w-20 md:h-24 md:w-24 rounded-full bg-white shadow-sm border border-border/40 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={partner.image}
+                        alt={partner.name}
+                        className="h-14 w-14 md:h-18 md:w-18 object-contain"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
                   </div>
                 </CarouselItem>
               ))}
