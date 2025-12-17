@@ -64,18 +64,18 @@ export function Header() {
         )}></div>
         
         <div className="container mx-auto px-4 relative z-10">
-          <div className="flex items-center justify-between h-12 md:h-14">
+          <div className="flex items-center justify-between h-12 md:h-14 overflow-hidden">
             {/* Logo */}
             <Link
               to="/"
-              className="flex items-center hover:opacity-80 transition-opacity"
+              className="flex items-center hover:opacity-80 transition-opacity flex-shrink-0"
             >
               <img
                 src="/logo.png"
                 alt="Aura College logo"
-                className="h-12 w-auto md:h-14 object-contain max-w-[192px] md:max-w-[264px] transform scale-[1.3] origin-left"
-                width="220"
-                height="56"
+                className="h-16 w-auto md:h-20 object-contain flex-shrink-0 drop-shadow-lg brightness-110 contrast-125"
+                width="480"
+                height="80"
                 fetchPriority="high"
                 decoding="async"
               />

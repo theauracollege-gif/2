@@ -1,14 +1,6 @@
 import { useEffect, useState } from "react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from "@/components/ui/carousel";
 
 const partners = [
   { name: "Taj Hotels", image: "/partner-taj.png" },
@@ -25,71 +17,66 @@ const partners = [
 
 export function PartnersSection() {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
-  const [api, setApi] = useState<CarouselApi>();
-
-  useEffect(() => {
-    if (!api) {
-      return;
-    }
-
-    // Autoplay functionality
-    const interval = setInterval(() => {
-      api.scrollNext();
-    }, 3000); // Change slide every 3 seconds
-
-    return () => clearInterval(interval);
-  }, [api]);
 
   return (
-    <section ref={ref} className="py-16 relative overflow-hidden bg-white border-y border-border/30">
-      {/* Subtle Background Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-50/20 to-transparent"></div>
+    <section
+      ref={ref}
+      className="py-10 md:py-12 relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 border-y border-border/40"
+    >
+      {/* Subtle Background Accent */}
+      <div className="pointer-events-none absolute inset-x-0 -top-32 h-64 bg-[radial-gradient(circle_at_top,_rgba(37,99,235,0.09),_transparent_60%)]" />
 
       <div className="container relative z-10">
-        <div className={cn(
-          "text-center mb-10 transition-all duration-700",
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}>
-          <h2 className="text-2xl font-semibold text-foreground mb-2">
+        {/* Section Header */}
+        <div
+          className={cn(
+            "mx-auto max-w-3xl text-center mb-6 md:mb-8 transition-all duration-700",
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          )}
+        >
+          <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50/60 px-3 py-1 text-xs font-medium text-blue-700 mb-4">
+            Proven industry network
+          </span>
+          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-slate-900 mb-3">
             Our Recruiting Partners
           </h2>
-          <p className="text-muted-foreground">500+ companies hire our graduates</p>
+          <p className="text-sm md:text-base text-muted-foreground">
+            Graduates from Aura College are placed across leading luxury hotel chains and hospitality brands
+            in India and abroad.
+          </p>
         </div>
-        
-        <div className="relative max-w-4xl mx-auto">
-          <Carousel
-            setApi={setApi}
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            className="w-full"
-          >
-            <CarouselContent className="ml-0">
-              {partners.map((partner, index) => (
-                <CarouselItem key={index} className="pl-0 basis-1/3">
-                  <div
-                    className={cn(
-                      "flex items-center justify-center py-3 md:py-4",
-                      "transition-all duration-300 hover:scale-105 group",
-                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                    )}
-                    style={{ transitionDelay: `${index * 100}ms` }}
-                  >
-                    <div className="h-20 w-20 md:h-24 md:w-24 rounded-full bg-white shadow-sm border border-border/40 flex items-center justify-center overflow-hidden">
-                      <img
-                        src={partner.image}
-                        alt={partner.name}
-                        className="h-14 w-14 md:h-18 md:w-18 object-contain"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
+
+        {/* Grid of Partner Logos */}
+        <div
+          className={cn(
+            "relative max-w-5xl mx-auto mt-2 grid gap-3 sm:gap-4 md:gap-5",
+            "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
+          )}
+        >
+          {partners.map((partner, index) => (
+            <div
+              key={partner.name}
+              className={cn(
+                "flex flex-col items-center justify-center py-2",
+                "transition-all duration-300 group",
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+              )}
+              style={{ transitionDelay: `${index * 70}ms` }}
+            >
+              <div className="w-28 h-16 md:w-32 md:h-18 rounded-xl bg-white/90 border border-border/40 shadow-sm flex items-center justify-center overflow-hidden group-hover:shadow-md group-hover:border-blue-200 transition-all duration-300">
+                <img
+                  src={partner.image}
+                  alt={partner.name}
+                  className="max-h-10 md:max-h-12 w-auto object-contain transition-all duration-300"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span className="mt-3 text-xs md:text-sm font-medium text-slate-700/90 text-center">
+                {partner.name}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

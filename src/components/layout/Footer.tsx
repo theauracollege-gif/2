@@ -63,22 +63,18 @@ export function Footer() {
       <div className="container py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
-          <div className="space-y-6">
-            <Link to="/" className="flex items-center gap-3">
-              <div className="h-[83px] w-[83px] rounded-full bg-secondary-foreground/5 flex items-center justify-center overflow-hidden">
+          <div className="space-y-6 flex flex-col items-center text-center">
+            <Link to="/" className="flex items-center justify-center">
+              <div className="h-[80px] w-[80px] rounded-full bg-secondary-foreground/5 flex items-center justify-center">
                 <img
-                  src="/logo.png"
-                  alt="Aura College logo"
-                  className="h-[83px] w-[83px] max-h-full max-w-full object-contain"
-                  width="83"
-                  height="83"
+                  src="/footer-logo.jpg.JPG"
+                  alt="Footer logo"
+                  className="h-[64px] w-[64px] object-contain"
+                  width="64"
+                  height="64"
                   loading="lazy"
                   decoding="async"
                 />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-2xl font-bold text-primary">Aura College</span>
-                <span className="text-xs text-white/70">College of Hotel Management</span>
               </div>
             </Link>
             <p className="text-white/80 text-sm leading-relaxed">
