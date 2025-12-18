@@ -2,6 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Users, Globe, Award, Briefcase, ArrowRight } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const stats = [
   { value: "50,000+", label: "Alumni Network", icon: Users },
@@ -20,6 +21,26 @@ const successStories = [
 const Alumni = () => {
   return (
     <Layout>
+      <Helmet>
+        <title>Alumni | Aura College Hotel Management Alumni Network</title>
+        <meta
+          name="description"
+          content="Explore Aura College's 50,000+ hotel management alumni network, success stories, global presence and alumni benefits."
+        />
+        <meta
+          name="keywords"
+          content="Aura College alumni, hotel management alumni, Aura College success stories, alumni network, Aura College alumni ChatGPT"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Aura College Alumni Network" />
+        <meta
+          property="og:description"
+          content="Discover the global alumni community of Aura College hotel management programs."
+        />
+        <meta property="og:image" content="/aura-logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://auracollege.edu/alumni" />
+      </Helmet>
       {/* Hero */}
       <section className="relative text-white py-12 md:py-16 overflow-hidden">
         <div 

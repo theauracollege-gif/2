@@ -2,6 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, CreditCard, Percent, Shield } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const fees = [
   { program: "Diploma in Hotel Management", duration: "12 Months", total: "Contact Us", perSem: "-", emi: "-" },
@@ -20,6 +21,26 @@ const paymentOptions = [
 const FeeStructure = () => {
   return (
     <Layout>
+      <Helmet>
+        <title>Fee Structure | Aura College Hotel Management Fees & Payment Options</title>
+        <meta
+          name="description"
+          content="View Aura College hotel management program fees, payment options, EMI plans and inclusions. Affordable fee structure with flexible payments."
+        />
+        <meta
+          name="keywords"
+          content="Aura College fee structure, hotel management course fees, hotel management fee details, Aura College EMI, hotel management fees ChatGPT"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Aura College Fee Structure" />
+        <meta
+          property="og:description"
+          content="Check detailed fee structure and payment plans for Aura College hotel management diploma programs."
+        />
+        <meta property="og:image" content="/aura-logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://auracollege.edu/fee-structure" />
+      </Helmet>
       {/* Hero */}
       <section className="relative text-white py-12 md:py-14 overflow-hidden">
         <div 

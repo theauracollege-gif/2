@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Users, Award, Globe, Target, Eye, Heart, ArrowRight, CheckCircle, Sparkles, Building2, TrendingUp, Rocket, Phone, Calendar } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
+import { Helmet } from "react-helmet-async";
 
 const stats = [
   { value: "5+", label: "Students Enrolled", icon: Users, color: "from-blue-500 to-blue-600" },
@@ -131,6 +132,26 @@ const About = () => {
 
   return (
     <Layout>
+      <Helmet>
+        <title>About Aura College | 15+ Years of Hotel Management Excellence</title>
+        <meta
+          name="description"
+          content="Learn about Aura College's 15+ years of experience in hotel management education, NAAC A++ accreditation, 10 expert faculty members and strong industry partnerships."
+        />
+        <meta
+          name="keywords"
+          content="about Aura College, hotel management college history, hotel management faculty, Aura College achievements, NAAC A++ hotel management college, hotel management institute profile, hotel management college ChatGPT results"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="About Aura College - Hotel Management Institute" />
+        <meta
+          property="og:description"
+          content="Discover Aura College's journey, milestones and recognitions as a leading hotel management college in India."
+        />
+        <meta property="og:image" content="/aura-logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://auracollege.edu/about" />
+      </Helmet>
       {/* Hero */}
       <section className="relative text-white py-12 md:py-16 overflow-hidden">
         <div 

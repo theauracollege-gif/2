@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { MessageCircle } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const faqs = [
   {
@@ -46,6 +47,26 @@ const faqs = [
 const FAQs = () => {
   return (
     <Layout>
+      <Helmet>
+        <title>FAQs | Aura College Hotel Management Frequently Asked Questions</title>
+        <meta
+          name="description"
+          content="Find answers to frequently asked questions about Aura College hotel management admissions, programs, fees, exams and results."
+        />
+        <meta
+          name="keywords"
+          content="Aura College FAQs, hotel management FAQs, hotel management admission questions, Aura College common questions, hotel management FAQ ChatGPT"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Aura College FAQs" />
+        <meta
+          property="og:description"
+          content="Browse common questions and answers about studying hotel management at Aura College."
+        />
+        <meta property="og:image" content="/aura-logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://auracollege.edu/faqs" />
+      </Helmet>
       {/* Hero */}
       <section className="relative text-white py-12 md:py-14 overflow-hidden">
         <div 

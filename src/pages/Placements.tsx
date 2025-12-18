@@ -2,6 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Briefcase, TrendingUp, Users, Award, Building, ArrowRight } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const stats = [
   { value: "95%", label: "Placement Rate", icon: TrendingUp },
@@ -28,6 +29,26 @@ const services = [
 const Placements = () => {
   return (
     <Layout>
+      <Helmet>
+        <title>Placements | Aura College Hotel Management Placements & Careers</title>
+        <meta
+          name="description"
+          content="Explore Aura College hotel management placements, placement process, 95% placement rate, 500+ recruiting partners and career support services."
+        />
+        <meta
+          name="keywords"
+          content="Aura College placements, hotel management placements, hotel management jobs, hotel management recruiters, Aura College career support, hotel management placements ChatGPT"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Aura College Hotel Management Placements" />
+        <meta
+          property="og:description"
+          content="Learn about Aura College placement statistics, top recruiters and career support services for hotel management students."
+        />
+        <meta property="og:image" content="/aura-logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://auracollege.edu/placements" />
+      </Helmet>
       {/* Hero */}
       <section className="relative text-white py-12 md:py-16 overflow-hidden">
         <div 

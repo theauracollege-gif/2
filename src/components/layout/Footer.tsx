@@ -154,9 +154,12 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-primary shrink-0" />
-                <span className="text-white/80 text-sm">
-                  Email: N/A
-                </span>
+                <a
+                  href="mailto:info@theauracollege.com"
+                  className="text-white/80 text-sm hover:text-primary"
+                >
+                  info@theauracollege.com
+                </a>
               </li>
             </ul>
           </div>

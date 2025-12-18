@@ -1,5 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
 import { Award, Shield, Globe, CheckCircle } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const recognitions = [
   { title: "UGC Entitled", desc: "University Grants Commission recognized hotel management programs", icon: Shield },
@@ -10,6 +11,26 @@ const recognitions = [
 
 const Recognitions = () => (
   <Layout>
+    <Helmet>
+      <title>Recognitions & Accreditations | Aura College Hotel Management</title>
+      <meta
+        name="description"
+        content="View Aura College hotel management recognitions including UGC entitlement, NAAC A++ accreditation, NIRF rankings and international ratings."
+      />
+      <meta
+        name="keywords"
+        content="Aura College recognitions, hotel management accreditation, NAAC A++ hotel management, UGC entitled hotel management, hotel management rankings ChatGPT"
+      />
+      <meta name="robots" content="index, follow" />
+      <meta property="og:title" content="Aura College Recognitions & Accreditations" />
+      <meta
+        property="og:description"
+        content="Learn about national and international recognitions of Aura College hotel management programs."
+      />
+      <meta property="og:image" content="/aura-logo.png" />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content="https://auracollege.edu/recognitions" />
+    </Helmet>
     <section className="relative text-white py-12 md:py-16 overflow-hidden">
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"

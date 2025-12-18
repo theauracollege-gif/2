@@ -12,9 +12,9 @@ const rankings = [
   },
   {
     icon: Star,
-    rank: "5★",
-    title: "Student Experience",
-    org: "Learner Satisfaction Score",
+    rank: "15+",
+    title: "College Experience",
+    org: "15+ years of excellence with 10 dedicated faculty members",
     color: "from-sky-400 to-blue-500",
   },
   {
@@ -62,13 +62,13 @@ function RankingCard({ item, index }: RankingCardProps) {
         </div>
       </div>
 
-      <div className="relative mb-1 text-2xl md:text-3xl font-semibold text-primary">
+      <div className="relative mb-1 text-2xl md:text-3xl font-semibold text-black drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
         {item.rank}
       </div>
-      <h3 className="mb-1 text-sm md:text-base font-medium text-foreground">
+      <h3 className="mb-1 text-sm md:text-base font-medium text-black drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
         {item.title}
       </h3>
-      <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
+      <p className="text-xs md:text-sm text-black leading-relaxed drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
         {item.org}
       </p>
     </div>
@@ -100,23 +100,23 @@ export function RankingsSection() {
         fetchPriority="low"
       />
       {/* Overlay for better text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-white/50 to-white/60 z-0"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-white/85 to-white/90 z-0"></div>
 
       <div className="container relative z-10">
         <div className={cn(
           "text-center mb-12 transition-all duration-700",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         )}>
-          <span className="inline-block px-4 py-2 mb-3 rounded-full border border-primary/10 bg-primary/5 text-xs md:text-sm font-medium text-primary">
+          <span className="inline-block px-4 py-2 mb-3 rounded-full border border-primary/10 bg-white text-xs md:text-sm font-medium text-black">
             Rankings & Accreditations
           </span>
-          <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-3">
+          <h2 className="text-3xl md:text-4xl font-semibold text-black mb-3 drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
             Trusted by students,{" "}
             <span className="text-primary">backed by rankings</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Recognized for quality in hotel management education, student experience and placement
-            outcomes by leading accreditation and ranking bodies.
+          <p className="text-black max-w-2xl mx-auto drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
+            Recognized for quality in hotel management education, with 10 experienced faculty members
+            and master classes led by international industry experts.
           </p>
         </div>
 

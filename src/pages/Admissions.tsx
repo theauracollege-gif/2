@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, FileText, CreditCard, UserCheck, GraduationCap, Calendar, Clock, Phone, Sparkles } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
+import { Helmet } from "react-helmet-async";
 
 const steps = [
   { icon: FileText, title: "Fill Application", desc: "Complete the online application form with your personal and academic details" },
@@ -206,6 +207,26 @@ const Admissions = () => {
 
   return (
     <Layout>
+      <Helmet>
+        <title>Admissions | Aura College Hotel Management Admissions 2025-26</title>
+        <meta
+          name="description"
+          content="Apply for Aura College hotel management programs for the 2025-26 academic year. Check eligibility, important dates, required documents and simple 4-step admission process."
+        />
+        <meta
+          name="keywords"
+          content="Aura College admissions, hotel management admissions 2025, hotel management admission process, hotel management eligibility, hotel management documents required, Aura College admission form, hotel management admissions ChatGPT"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Aura College Hotel Management Admissions" />
+        <meta
+          property="og:description"
+          content="Start your journey in hotel management with Aura College. Learn about eligibility, documents and how to apply."
+        />
+        <meta property="og:image" content="/aura-logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://auracollege.edu/admissions" />
+      </Helmet>
       {/* Hero */}
       <section className="relative text-white py-12 md:py-16 overflow-hidden">
         <div 

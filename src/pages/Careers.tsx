@@ -1,6 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Briefcase, MapPin, Clock } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const jobs = [
   { title: "Assistant Professor - Computer Science", location: "Remote", type: "Full-time" },
@@ -11,6 +12,26 @@ const jobs = [
 
 const Careers = () => (
   <Layout>
+    <Helmet>
+      <title>Careers | Jobs at Aura College Hotel Management</title>
+      <meta
+        name="description"
+        content="Explore current job openings and career opportunities at Aura College in teaching, counseling and operations roles."
+      />
+      <meta
+        name="keywords"
+        content="Aura College careers, hotel management jobs, teaching jobs hotel management, Aura College recruitment, Aura College careers ChatGPT"
+      />
+      <meta name="robots" content="index, follow" />
+      <meta property="og:title" content="Careers at Aura College" />
+      <meta
+        property="og:description"
+        content="View current openings to work with Aura College in hotel management education."
+      />
+      <meta property="og:image" content="/aura-logo.png" />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content="https://auracollege.edu/careers" />
+    </Helmet>
     <section className="relative text-white py-12 md:py-16 overflow-hidden">
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"

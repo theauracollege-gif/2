@@ -2,6 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Award, Users, Briefcase, Trophy, ArrowRight, CheckCircle } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const scholarships = [
   { icon: Award, title: "Merit Scholarship", amount: "Up to 30%", criteria: "Based on academic performance in qualifying exam", eligible: "All Programs" },
@@ -13,6 +14,26 @@ const scholarships = [
 const Scholarships = () => {
   return (
     <Layout>
+      <Helmet>
+        <title>Scholarships | Aura College Hotel Management Scholarships</title>
+        <meta
+          name="description"
+          content="Discover Aura College scholarships for hotel management students including merit, women empowerment, working professional and early bird scholarships."
+        />
+        <meta
+          name="keywords"
+          content="Aura College scholarships, hotel management scholarships, merit scholarship, early bird scholarship, Aura College financial aid, hotel management scholarship ChatGPT"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Aura College Scholarships" />
+        <meta
+          property="og:description"
+          content="Learn about Aura College scholarship options and how to apply for financial support for hotel management programs."
+        />
+        <meta property="og:image" content="/aura-logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://auracollege.edu/scholarships" />
+      </Helmet>
       {/* Hero */}
       <section className="relative text-white py-12 md:py-16 overflow-hidden">
         <div 

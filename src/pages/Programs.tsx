@@ -2,6 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Clock, Users, Award, ArrowRight, BookOpen, Briefcase } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const allPrograms = [
   {
@@ -60,6 +61,26 @@ const allPrograms = [
 const Programs = () => {
   return (
     <Layout>
+      <Helmet>
+        <title>Hotel Management Programs | Aura College Courses</title>
+        <meta
+          name="description"
+          content="Explore Aura College's hotel management programs including Diploma in Hotel Management (DHM), Advance Diploma in Hotel Management (ADHM), PGDHM, Diploma in Food Production (DFP) and Diploma in Bartending (DB)."
+        />
+        <meta
+          name="keywords"
+          content="hotel management programs, DHM, ADHM, PGDHM, diploma in food production, diploma in bartending, hotel management courses list, Aura College programs, hotel management courses for ChatGPT search"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Aura College Hotel Management Programs" />
+        <meta
+          property="og:description"
+          content="Industry-aligned hotel management and culinary programs with practical training and placement support."
+        />
+        <meta property="og:image" content="/aura-logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://auracollege.edu/programs" />
+      </Helmet>
       {/* Hero */}
       <section className="relative text-white py-12 md:py-16 overflow-hidden">
         <div 

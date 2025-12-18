@@ -1,5 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
 import { Award, BookOpen, Users, Globe } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const stats = [
   { value: "500+", label: "Expert Faculty", icon: Users },
@@ -22,6 +23,26 @@ const faculty = [
 const Faculty = () => {
   return (
     <Layout>
+      <Helmet>
+        <title>Faculty | Aura College Hotel Management Faculty & Experts</title>
+        <meta
+          name="description"
+          content="Meet Aura College's experienced hotel management faculty, industry experts and academic leaders who guide students with practical and academic knowledge."
+        />
+        <meta
+          name="keywords"
+          content="Aura College faculty, hotel management faculty, hotel management teachers, Aura College experts, hotel management mentors, Aura College faculty ChatGPT"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Aura College Faculty" />
+        <meta
+          property="og:description"
+          content="Learn about the expert faculty team at Aura College's hotel management programs."
+        />
+        <meta property="og:image" content="/aura-logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://auracollege.edu/faculty" />
+      </Helmet>
       {/* Hero */}
       <section className="relative text-white py-12 md:py-16 overflow-hidden">
         <div 

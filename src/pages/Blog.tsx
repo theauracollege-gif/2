@@ -1,6 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
 import { Calendar, User, ArrowRight } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const posts = [
   { title: "Top 10 Career Paths in Hotel Management", date: "Dec 1, 2025", author: "Dr. Rajesh", category: "Career" },
@@ -11,6 +12,26 @@ const posts = [
 
 const Blog = () => (
   <Layout>
+    <Helmet>
+      <title>Blog & News | Aura College Hotel Management Articles</title>
+      <meta
+        name="description"
+        content="Read Aura College blog articles on hotel management careers, tips, industry trends and education insights."
+      />
+      <meta
+        name="keywords"
+        content="Aura College blog, hotel management blog, hotel management career tips, hotel management news, Aura College articles ChatGPT"
+      />
+      <meta name="robots" content="index, follow" />
+      <meta property="og:title" content="Aura College Blog & News" />
+      <meta
+        property="og:description"
+        content="Latest articles and resources from Aura College about hotel management education and careers."
+      />
+      <meta property="og:image" content="/aura-logo.png" />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content="https://auracollege.edu/blog" />
+    </Helmet>
     <section className="relative text-white py-12 md:py-16 overflow-hidden">
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"

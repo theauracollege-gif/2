@@ -38,7 +38,7 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50">
       <nav
         className={cn(
-          "transition-all duration-300 relative overflow-hidden",
+          "transition-all duration-300 relative",
           scrolled && "shadow-md"
         )}
         style={{
@@ -64,7 +64,7 @@ export function Header() {
         )}></div>
         
         <div className="container mx-auto px-4 relative z-10">
-          <div className="flex items-center justify-between h-12 md:h-14 overflow-hidden">
+          <div className="flex items-center justify-between h-12 md:h-14">
             {/* Logo */}
             <Link
               to="/"
@@ -110,7 +110,7 @@ export function Header() {
 
                   {/* Programs Dropdown */}
                   {link.hasDropdown && showPrograms && (
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 bg-white/95 backdrop-blur-xl rounded-lg shadow-lg border border-black/5 p-2 animate-fade-in-down">
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 w-80 bg-white/95 backdrop-blur-xl rounded-lg shadow-lg border border-black/5 pt-2 pb-2 px-2 animate-fade-in-down">
                       <div className="space-y-1">
                         {programs.map((program) => (
                           <Link
@@ -277,11 +277,11 @@ export function Header() {
 
                   {/* Email */}
                   <a
-                    href="mailto:info@auracollege.com"
+                    href="mailto:info@theauracollege.com"
                     className="flex items-start gap-3 text-gray-700 hover:text-gray-900 transition-colors"
                   >
                     <Mail className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm">info@auracollege.com</span>
+                    <span className="text-sm">info@theauracollege.com</span>
                   </a>
 
                   {/* Address */}

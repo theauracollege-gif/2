@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, ArrowRight, Shield, Clock, Award } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const programs = [
   "Diploma in Hotel Management (12 Months - 10th Pass)",
@@ -22,16 +23,72 @@ const Apply = () => {
   });
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Application Submitted!",
-      description: "Our team will contact you within 24 hours.",
-    });
+
+    try {
+      const response = await fetch("https://formspree.io/f/xykggoay", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          formName: "Application Form",
+          ...formData,
+        }),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Application Submitted!",
+          description: "Our team will contact you within 24 hours.",
+        });
+        // Optionally reset form and step
+        // setStep(1);
+        // setFormData({
+        //   firstName: "", lastName: "", email: "", phone: "", dob: "",
+        //   program: "", qualification: "", percentage: "", address: "", city: "", state: "", pincode: "",
+        // });
+      } else {
+        toast({
+          title: "Something went wrong",
+          description: "Please try again in a few minutes.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error("Formspree error:", error);
+      toast({
+        title: "Network error",
+        description: "Please check your connection and try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
     <Layout>
+      <Helmet>
+        <title>Apply Online | Aura College Hotel Management Application Form</title>
+        <meta
+          name="description"
+          content="Fill out the Aura College online application form for hotel management, food production and bartending diploma programs. Quick 5-minute secure process."
+        />
+        <meta
+          name="keywords"
+          content="Aura College application form, apply online hotel management, hotel management online application, Aura College admission form, apply Aura College ChatGPT"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Apply Online - Aura College Hotel Management" />
+        <meta
+          property="og:description"
+          content="Submit your application for Aura College hotel management diploma programs in minutes."
+        />
+        <meta property="og:image" content="/aura-logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://auracollege.edu/apply" />
+      </Helmet>
       {/* Hero */}
       <section className="relative text-white py-10 md:py-12 overflow-hidden">
         <div 

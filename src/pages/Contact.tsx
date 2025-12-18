@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
+import { Helmet } from "react-helmet-async";
 
 const contactInfo = [
   { icon: Phone, title: "College Director", value: "+91 79818 44032", subtitle: "Anuganti Mahesh Goud", href: "tel:+917981844032" },
@@ -51,17 +52,71 @@ const Contact = () => {
   const formRef = useScrollAnimation({ threshold: 0.2 });
   const mapRef = useScrollAnimation({ threshold: 0.2 });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
-    setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+
+    try {
+      const response = await fetch("https://formspree.io/f/xykggoay", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          formName: "Contact Form",
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Message Sent!",
+          description: "We'll get back to you within 24 hours.",
+        });
+        setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+      } else {
+        toast({
+          title: "Something went wrong",
+          description: "Please try again in a few minutes.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error("Formspree error:", error);
+      toast({
+        title: "Network error",
+        description: "Please check your connection and try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
     <Layout>
+      <Helmet>
+        <title>Contact Aura College | Hotel Management College Contact Details</title>
+        <meta
+          name="description"
+          content="Contact Aura College for admissions, programs, placements and support. View phone numbers, address and send us a message online."
+        />
+        <meta
+          name="keywords"
+          content="Aura College contact, hotel management college contact, Aura College phone number, Aura College address, contact hotel management college, contact Aura College ChatGPT"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content="Contact Aura College" />
+        <meta
+          property="og:description"
+          content="Reach Aura College via phone, email or campus visit for all hotel management course and admission queries."
+        />
+        <meta property="og:image" content="/aura-logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://auracollege.edu/contact" />
+      </Helmet>
       {/* Hero */}
       <section className="relative text-white py-12 md:py-16 overflow-hidden">
         <div 
